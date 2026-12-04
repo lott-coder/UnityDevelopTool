@@ -118,8 +118,17 @@ namespace UnityDevelopTool.Editor
                 manager.GetMethod("GetCloneProjectsPath", Type.EmptyTypes) == null)
                 throw new InvalidOperationException("The target Editor has not loaded all three required plugins.");
             var parrel = UnityEditor.PackageManager.PackageInfo.FindForAssembly(manager.Assembly);
-            return mcp.name + "@" + mcp.version + ", " + startup.name + "@" + startup.version + ", " +
+            var detail = mcp.name + "@" + mcp.version + ", " + startup.name + "@" + startup.version + ", " +
                 (parrel == null ? "ParrelSync (Assets)" : parrel.name + "@" + parrel.version);
+            if (Application.unityVersion.StartsWith("2021.3.", StringComparison.Ordinal))
+            {
+                var pipelineAssembly = assemblies.FirstOrDefault(a => a.GetName().Name == "Unity.Pipeline.Editor");
+                var pipeline = pipelineAssembly == null ? null : UnityEditor.PackageManager.PackageInfo.FindForAssembly(pipelineAssembly);
+                if (pipeline == null || pipeline.name != "com.unity.pipeline")
+                    throw new InvalidOperationException("The target Editor has not loaded com.unity.pipeline.");
+                detail += ", " + pipeline.name + "@" + pipeline.version;
+            }
+            return detail;
         }
 
         private static void WriteResult(string token, bool passed, string detail)

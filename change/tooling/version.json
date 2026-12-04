@@ -28,10 +28,10 @@
       "description": "并发测试自动增建 ParrelSync 副本并同步三个工程"
     },
     "unity-mcp-cli": {
-      "currentVersion": "v0.2.0",
+      "currentVersion": "v0.3.0",
       "status": "archived",
       "path": "change/tooling/unity-mcp-cli",
-      "description": "在同一 ParrelSync 副本配合使用 MCP 和 Pipeline CLI"
+      "description": "随脚手架默认安装 Pipeline CLI 并在目标工程验证"
     },
     "local-install": {
       "currentVersion": "v0.3.0",

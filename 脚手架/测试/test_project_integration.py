@@ -145,7 +145,9 @@ class ProjectIntegration(unittest.TestCase):
         self.assertTrue(data.startswith(b"\xef\xbb\xbf"))
         self.assertNotIn(old_rule.encode(), data)
         self.assertEqual(override.read_text(encoding="utf-8-sig").count(REPLY_PREFERENCE), 1)
-        transients = ("脚手架/README.md.ldtmp", "脚手架/UnityMCP/Startup/Editor/InstallCompilation.cs.ldenc")
+        # Give the simulated sidecars their own names so a real filesystem filter
+        # updating the installed scripts cannot retire the test's fixture.
+        transients = ("脚手架/fixture.md.ldtmp", "脚手架/UnityMCP/Startup/Editor/fixture.cs.ldenc")
         for path in transients:
             (local_kit / path).write_text("transient", encoding="utf-8")
         local_doctor = execute(local_kit / "Install-Codex.py", "--project", self.project, "--doctor")
@@ -308,6 +310,30 @@ class ProjectIntegration(unittest.TestCase):
         self.assertEqual(git("diff"), b"")
         git("add", "-f", "AGENTS.override.md")
         self.assertIn("already tracks", self.install("--doctor").stderr)
+
+    def test_pipeline_reuses_host_packages_and_limits_compatibility_version(self):
+        packages = self.project / "Packages"
+        packages.mkdir()
+        name = "com.unity.pipeline"
+        manifest = packages / "manifest.json"
+        original = json.dumps({"dependencies": {name: "file:../vendor/pipeline"}}).encode()
+        manifest.write_bytes(original)
+        self.assertEqual(self.install().returncode, 0)
+        self.assertEqual(manifest.read_bytes(), original)
+        self.assertFalse((packages / name).exists())
+        manifest.write_text('{"dependencies":{}}')
+        self.assertNotEqual(self.install("--doctor").returncode, 0)
+        preview = self.install("--dry-run")
+        self.assertIn("Pipeline package required", preview.stdout)
+        self.assertFalse((packages / name).exists())
+        embedded = packages / "team-pipeline"
+        embedded.mkdir()
+        (embedded / "package.json").write_text(json.dumps({"name": name, "version": "2.0.0"}))
+        self.assertEqual(self.install("--doctor").returncode, 0)
+        (embedded / "package.json").unlink()
+        (self.project / "ProjectSettings/ProjectVersion.txt").write_text("m_EditorVersion: 6000.0.42f1\n")
+        self.assertEqual(self.install().returncode, 0)
+        self.assertFalse((packages / name).exists())
 
     def test_mcp_reuses_project_dependency_and_preserves_incompatible_pin(self):
         packages = self.project/"Packages"

@@ -29,30 +29,35 @@ def check_version(version, source):
                          "Existing version {} in {}".format(version, source))
 
 
-def package_state(project, safe_path):
+def package_state(project, safe_path, *, package=PACKAGE, version=VERSION,
+                  required=("Editor/MCPForUnity.Editor.asmdef", "Editor/Services/MCPServiceLocator.cs"),
+                  check_existing=check_version):
     """Return (locally managed path, needs installation). Respect team-owned packages."""
-    folder = project / PACKAGE_PATH
-    stamp = safe_path(project, PACKAGE_PATH + "/" + STAMP)
+    package_path = "Packages/" + package
+    folder = project / package_path
+    stamp = safe_path(project, package_path + "/" + STAMP)
     if stamp.is_file():
-        for rel in ("package.json", "Editor/MCPForUnity.Editor.asmdef", "Editor/Services/MCPServiceLocator.cs"):
-            if not safe_path(project, PACKAGE_PATH + "/" + rel).is_file():
-                raise ValueError("Incomplete Unity MCP package: " + str(folder / rel))
+        for rel in ("package.json", *required):
+            if not safe_path(project, package_path + "/" + rel).is_file():
+                raise ValueError(f"Incomplete {package} package: {folder / rel}")
         meta = json.loads((folder / "package.json").read_text(encoding="utf-8-sig"))
-        if (meta.get("name"), meta.get("version")) != (PACKAGE, VERSION):
-            raise ValueError("Unexpected Unity MCP package identity in " + str(folder))
+        if (meta.get("name"), meta.get("version")) != (package, version):
+            raise ValueError(f"Unexpected {package} package identity in {folder}")
         return True, False
     for manifest in (project / "Packages").glob("*/package.json"):
         meta = json.loads(manifest.read_text(encoding="utf-8-sig"))
-        if meta.get("name") == PACKAGE:
-            check_version(meta["version"], manifest)
+        if meta.get("name") == package:
+            if check_existing:
+                check_existing(meta["version"], manifest)
             return False, False
     if folder.exists():
-        raise ValueError("Conflicting Unity MCP package directory: " + str(folder))
+        raise ValueError(f"Conflicting {package} directory: {folder}")
     manifest = safe_path(project, "Packages/manifest.json")
     if manifest.exists():
         dependencies = json.loads(manifest.read_text(encoding="utf-8-sig")).get("dependencies", {})
-        if PACKAGE in dependencies:
-            check_version(dependencies[PACKAGE], manifest)
+        if package in dependencies:
+            if check_existing:
+                check_existing(dependencies[package], manifest)
             return False, False
     return True, True
 
@@ -74,16 +79,20 @@ def package_bytes():
 
 
 def install_package(project):
-    target = project / PACKAGE_PATH
+    install_embedded(project, PACKAGE, VERSION, package_bytes())
+
+
+def install_embedded(project, package, version, data):
+    target = project / "Packages" / package
     target.parent.mkdir(parents=True, exist_ok=True)
     # Keep partial downloads/extractions outside Packages so UPM sees one complete package.
     with tempfile.TemporaryDirectory(dir=project / ".unity-tools") as stage:
-        unpacked = Path(stage) / PACKAGE
-        with tarfile.open(fileobj=io.BytesIO(package_bytes()), mode="r:gz") as archive:
+        unpacked = Path(stage) / package
+        with tarfile.open(fileobj=io.BytesIO(data), mode="r:gz") as archive:
             for member in archive:
                 rel = PurePosixPath(member.name)
                 if not rel.parts or rel.parts[0] != "package" or ".." in rel.parts:
-                    raise ValueError("Unexpected Unity MCP archive path: " + member.name)
+                    raise ValueError(f"Unexpected {package} archive path: {member.name}")
                 path = unpacked.joinpath(*rel.parts[1:])
                 if member.isdir():
                     path.mkdir(parents=True, exist_ok=True)
@@ -92,8 +101,8 @@ def install_package(project):
                     with archive.extractfile(member) as src, path.open("xb") as dest:
                         shutil.copyfileobj(src, dest)
                 else:
-                    raise ValueError("Unexpected Unity MCP archive member: " + member.name)
-        (unpacked / STAMP).write_text(VERSION, encoding="ascii")
+                    raise ValueError(f"Unexpected {package} archive member: {member.name}")
+        (unpacked / STAMP).write_text(version, encoding="ascii")
         try:
             unpacked.rename(target)
         except OSError:

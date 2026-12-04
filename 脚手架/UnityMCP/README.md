@@ -8,7 +8,7 @@
 .\Install-Codex.cmd --project 'D:\UnityProject\MyGame'
 ```
 
-安装命令等待目标工程编译通过，并确认 Unity MCP、自动启动包和 ParrelSync 已加载。成功时输出本次编译回执路径。工程已打开时保持编辑模式；工程关闭时自动选择匹配版本的 Editor，也可通过 `--editor` 指定。打开该工程后， Editor 启动包会复用正在监听的本机服务，或启动服务后连接。默认地址为 `http://127.0.0.1:8080`。普通批处理测试跳过自动连接，专用批处理 Editor 可设置 `UNITY_MCP_ALLOW_BATCH=1`。若本机曾显式选择其他传输方式，可在 **Window → MCP for Unity** 切回 **HTTP Local** 后重开工程。
+安装命令等待目标工程编译通过，并确认 Unity MCP、自动启动包和 ParrelSync 已加载。Unity 2021.3 还会自动接入 Pipeline 并回读包版本。成功时输出本次编译回执路径。工程已打开时保持编辑模式；工程关闭时自动选择匹配版本的 Editor，也可通过 `--editor` 指定。打开该工程后， Editor 启动包会复用正在监听的本机服务，或启动服务后连接。默认地址为 `http://127.0.0.1:8080`。普通批处理测试跳过自动连接，专用批处理 Editor 可设置 `UNITY_MCP_ALLOW_BATCH=1`。若本机曾显式选择其他传输方式，可在 **Window → MCP for Unity** 切回 **HTTP Local** 后重开工程。
 
 新工程使用本机嵌入包。安装器优先读取 Unity 缓存，缺包时从 OpenUPM 下载并校验 SHA-256。已有工程声明或嵌入的 MCP 包沿用原来源，启动包使用 10.3.0 的 Editor API。工具目录和受管包目录均加入本机版控排除。Unity 解析依赖时可能更新工程的 `Packages/packages-lock.json`。首次启动服务需要 uv 和可用的 Python 包源，系统缺少 uv 时安装器通过 Python 的 venv 和 pip 将其装入 `.unity-tools/mcp-venv`。
 

@@ -35,7 +35,7 @@
 
 ## Unity Editor 工具选择
 
-逐步查看场景、层级或组件用 MCP；对已启用 Pipeline 的工程重复执行命令、采集 JSON 或按退出码判断结果用 [Pipeline CLI](.unity-tools/脚手架/UnityCLI/README.md)。两者配合时按工程路径核对同一 ParrelSync 副本，串行执行会改变 Editor 状态的操作。正式测试沿用 `unity-test`。
+Unity 2021.3 的安装和复装会自动补齐 Pipeline 包，Windows x64 同时检查当前用户的客户端。逐步查看场景、层级或组件用 MCP。重复执行命令、采集 JSON 或按退出码判断结果用 [Pipeline CLI](.unity-tools/脚手架/UnityCLI/README.md)。两者配合时按工程路径核对同一 ParrelSync 副本，串行执行会改变 Editor 状态的操作。正式测试沿用 `unity-test`。
 
 ## 工程配表
 

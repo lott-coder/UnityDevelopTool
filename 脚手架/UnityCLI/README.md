@@ -11,19 +11,18 @@ MCP 的终端客户端叫 `unity-mcp`。本目录的 `UnityCLI.ps1` 调用 Unity
 
 ## 准备客户端和工程
 
-以下命令从装有开发工具的工程根目录运行。直接使用发行目录时，将 `.\.unity-tools\脚手架` 换成 `.\脚手架`。
+运行发行根的 `Install-Codex.cmd --project <工程路径>` 即可同时准备客户端和工程包。以下命令从已安装开发工具的工程根运行，查看当前用户的 CLI 版本。
 
 ```powershell
 $tools = '.\.unity-tools\脚手架\UnityCLI'
-& "$tools\Install-UnityCLI.ps1"
 & "$tools\UnityCLI.ps1" --version
 ```
 
-安装脚本从 Unity CDN 获取 Windows x64 稳定版 **1.0.0**，校验 SHA-256 后放入当前用户的 `%LOCALAPPDATA%\Unity\bin\unity.exe`。重复安装会复用同一文件。已有其他版本时，安装脚本会提示核对版本。命令入口使用完整路径，可与 PATH 上原有的 Editor 启动器共存。包 README 所列 beta 渠道中的 `0.1.0-beta.3` 会对 `command` 返回未知命令。[Unity 稳定版清单](https://public-cdn.cloud.unity3d.com/hub/prod/cli/latest.json)
+Windows x64 首次安装缺客户端时，脚手架调用 `Install-UnityCLI.ps1` 从 Unity CDN 获取 Windows x64 稳定版 **1.0.0**，校验 SHA-256 后放入当前用户的 `%LOCALAPPDATA%\Unity\bin\unity.exe`。重复安装会复用同一文件。已有客户端支持 `command --project-path` 时，工程安装器沿用该版本。命令入口使用完整路径，可与 PATH 上原有的 Editor 启动器共存。包 README 所列 beta 渠道中的 `0.1.0-beta.3` 会对 `command` 返回未知命令。[Unity 稳定版清单](https://public-cdn.cloud.unity3d.com/hub/prod/cli/latest.json)
 
-工程已装 `com.unity.pipeline` 时沿用现有来源。需要为 Unity **2021.3** 启用 Pipeline 时，随附的是 MiddleAge 使用的非官方兼容版 **0.7.0-exp.1-compat2021.6**，保留了原包的许可证及第三方声明。打开目标 Editor 的 Package Manager，用 **+ → Add package from tarball** 选取下方文件，等 Editor 编译完成。只在本机验证时，在 ParrelSync 副本中添加，包依赖会写入该副本的 Packages。工程其他 Unity 版本按项目已验证的包来源接入。2021.3 的兼容包应保留固定版本，执行上游 `pipeline upgrade` 可能替换它。[兼容包](com.unity.pipeline-0.7.0-exp.1-compat2021.6.tgz)
+工程已装 `com.unity.pipeline` 时沿用现有来源。Unity **2021.3** 缺包时，安装器校验随附归档并将包解到本机 `Packages/com.unity.pipeline`，加入本机版控排除。归档来自 MiddleAge 使用的非官方兼容版 **0.7.0-exp.1-compat2021.6**，保留了原包的许可证及第三方声明。安装器以本次目标工程的脚本编译和 `com.unity.pipeline@版本` 加载回执验收。工程其他 Unity 版本按项目已验证的包来源接入。2021.3 的兼容包应保留固定版本，执行上游 `pipeline upgrade` 可能替换它。[兼容包](com.unity.pipeline-0.7.0-exp.1-compat2021.6.tgz)
 
-兼容包 SHA-256 为 `5a84eaf4cfc48f8a546afb02818467bf29e2983bf6603e082913d0c44fc3df8b`。开发工具安装器只分发脚手架文件。ParrelSync 会复制 Packages，已有副本应核对自己的依赖和编译结果。
+兼容包 SHA-256 为 `5a84eaf4cfc48f8a546afb02818467bf29e2983bf6603e082913d0c44fc3df8b`。`--dry-run` 预览缺项，`--doctor` 检查客户端和工程安装状态。ParrelSync 会复制 Packages，已有副本应核对自己的依赖和编译结果。
 
 ## 在同一个副本上使用
 

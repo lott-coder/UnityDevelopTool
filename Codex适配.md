@@ -12,7 +12,7 @@
 
 安装器会识别目标工程通过 UPM、嵌入包或 Assets 导入的 ParrelSync。缺少插件时，从发行包离线安装到 `Packages/com.veriorpies.parrelsync`，保留团队的 manifest 并将本机包排除在版本控制之外。随包分发上游标签 1.5.3 的插件源码及许可证，该标签的 package.json 版本为 1.5.2。`--doctor` 检查本机包文件，复装可补齐缺失文件；团队在 manifest 声明的依赖由 Unity 解析。[上游版本](https://github.com/VeriorPies/ParrelSync/releases/tag/1.5.3)
 
-安装、升级和独立复装都以目标工程的编译回执为成功条件。已打开的目标由其 Editor 在编辑模式解析包、刷新并请求脚本编译。关闭的目标由匹配版本的 Editor 批处理导入并编译，优先使用 `--editor`、`UNITY_EDITOR` 或 Unity Hub 记录。命令核对本次回执中的工程路径、Unity 版本、编译状态和三个插件的加载结果。`--compile-timeout` 以秒设置等待上限，默认 600 秒。编译错误、超时或缺少回执均返回非零；查看目标 Console 或命令给出的日志，修复后可复装。回执与批处理日志保存在目标工程的 `.unity-tools/compile/`。
+安装、升级和独立复装都以目标工程的编译回执为成功条件。已打开的目标由其 Editor 在编辑模式解析包、刷新并请求脚本编译。关闭的目标由匹配版本的 Editor 批处理导入并编译，优先使用 `--editor`、`UNITY_EDITOR` 或 Unity Hub 记录。命令核对本次回执中的工程路径、Unity 版本、编译状态和插件加载结果。Unity 2021.3 的回执还须包含 `com.unity.pipeline` 的实际版本。`--compile-timeout` 以秒设置等待上限，默认 600 秒。编译错误、超时或缺少回执均返回非零；查看目标 Console 或命令给出的日志，修复后可复装。回执与批处理日志保存在目标工程的 `.unity-tools/compile/`。
 
 每个工程的 UnityDevelopTool~ 包含独立复装和自检所需的安装器及发行文件。Git 使用仓库本机的 info/exclude，按工程相对路径排除工具、归档、已安装的角色和技能。SVN 使用当前用户配置中的 global-ignores，补齐 .agents、.codex、.unity-tools、AGENTS.override.md、UnityDevelopTool~。该配置对本机该用户的 SVN 工作副本生效。已被版本控制跟踪的工具目标会在安装前提示具体路径，团队的 .gitignore 和 svn:ignore 属性保持原样。无版本控制的工程使用同样的本机布局，日后接入 Git 或 SVN 时重新运行安装器。
 

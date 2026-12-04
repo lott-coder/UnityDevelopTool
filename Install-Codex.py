@@ -17,9 +17,11 @@ sys.path.insert(0,str(AI / "归档"))
 sys.path.insert(0,str(AI / "Codex"))
 from local_install import local_exclusions, verify_git_exclusions
 sys.path.insert(0, str(ROOT / "脚手架/验收"))
+sys.path.insert(0, str(ROOT / "脚手架/UnityCLI"))
 import install_compile
 import mcp_install
 import parrelsync_install
+import pipeline_install
 from archive_store import Transaction, checked, exclusive, project_archive_root, recover, retry_io
 from archive_layers import check_module_indices, object_at, validate_global_index
 # Only files matching a known release may replace an existing installation.
@@ -168,7 +170,15 @@ def install(project, dry_run, doctor, editor=None, compile_timeout=600):
     sources = distribution()
     managed_mcp, need_package = mcp_install.package_state(project, safe_path)
     existing_parrelsync, new_parrelsync, repairs = parrelsync_install.plan(project, safe_path)
+    unity_version = install_compile.project_version(project)
+    managed_pipeline, need_pipeline = pipeline_install.package_state(project, safe_path, unity_version)
+    client = pipeline_install.windows_client()
+    need_client = client is not None and not client.is_file()
+    if client and not need_client:
+        pipeline_install.check_client(client)
     package_paths = [mcp_install.BOOTSTRAP]
+    if managed_pipeline:
+        package_paths.append(pipeline_install.PACKAGE_PATH)
     if managed_mcp:
         package_paths.append(mcp_install.PACKAGE_PATH)
     if not existing_parrelsync:
@@ -197,6 +207,10 @@ def install(project, dry_run, doctor, editor=None, compile_timeout=600):
         print("MCP package required: " + mcp_install.PACKAGE_PATH + "@" + mcp_install.VERSION)
     if new_parrelsync:
         print("ParrelSync package required: " + parrelsync_install.PACKAGE_PATH + " (upstream tag " + parrelsync_install.VERSION + ")")
+    if need_pipeline:
+        print(f"Pipeline package required: {pipeline_install.PACKAGE_PATH}@{pipeline_install.VERSION}")
+    if need_client:
+        print(f"Unity CLI required: {client}")
     if not uv_dir:
         print("MCP runtime required: install uv in .unity-tools/mcp-venv")
     for path, _, _ in exclusions + changes:
@@ -204,12 +218,14 @@ def install(project, dry_run, doctor, editor=None, compile_timeout=600):
     protected = list(sources) + [p + "/package.json" for p in package_paths] + [MARKER, target.name, ".unity-tools/change/versions.json",
                                  ".unity-tools/spec/README.md", ".unity-tools/knowledge/README.md"]
     if doctor:
-        if changes or exclusions or need_package or new_parrelsync or not uv_dir:
+        if changes or exclusions or need_package or new_parrelsync or need_pipeline or need_client or not uv_dir:
             return 1
     if not dry_run:
         for path, data, old in exclusions:
             publish_file(path, data, old)
         verify_git_exclusions(project, protected)
+        if need_client:
+            pipeline_install.install_client(client)
         if not uv_dir:
             safe_path(project, ".unity-tools/mcp-venv/pyvenv.cfg")
             uv_dir = mcp_install.install_uv(project)
@@ -219,6 +235,9 @@ def install(project, dry_run, doctor, editor=None, compile_timeout=600):
             mcp_install.install_package(project)
         if new_parrelsync:
             parrelsync_install.install_package(project, new_parrelsync)
+        if need_pipeline:
+            (project / ".unity-tools").mkdir(exist_ok=True)
+            pipeline_install.install_package(project)
         # Publish the activation package after its dependency and runtime path are ready.
         changes.sort(key=lambda change: project / mcp_install.BOOTSTRAP in change[0].parents)
         for path, data, old in changes:
@@ -244,6 +263,10 @@ def install(project, dry_run, doctor, editor=None, compile_timeout=600):
     print("Local guidance: AGENTS.override.md | Archive: .unity-tools | Installer: " + LOCAL_COPY)
     print("Unity MCP: local package and startup on Editor load; use unity-mcp instances to check the live session.")
     print("ParrelSync: " + (existing_parrelsync or parrelsync_install.PACKAGE_PATH))
+    if unity_version.startswith("2021.3."):
+        print("Pipeline: " + ("bundled compatibility package" if managed_pipeline else "existing project package"))
+    if client:
+        print("Unity CLI: " + str(client))
     return 0
 
 
@@ -285,7 +308,7 @@ def main():
         if args.compile_timeout <= 0:
             raise ValueError("Use a positive --compile-timeout.")
         return retry_io(install, args.project.resolve(), args.dry_run, args.doctor, args.editor, args.compile_timeout)
-    except (OSError, ValueError, subprocess.CalledProcessError) as exc:
+    except (OSError, ValueError, subprocess.SubprocessError) as exc:
         print("Error: " + str(exc), file=sys.stderr)
         return 2
 

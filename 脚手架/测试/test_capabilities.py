@@ -61,7 +61,8 @@ class Capabilities(unittest.TestCase):
         self.assertEqual(package["name"], "com.unity.pipeline")
         self.assertEqual(package["unity"], "2021.3")
         self.assertEqual(bundle.name, f"com.unity.pipeline-{package['version']}.tgz")
-        self.assertFalse((self.project / "Packages/com.unity.pipeline").exists())
+        installed_package = self.project / "Packages/com.unity.pipeline/package.json"
+        self.assertEqual(json.loads(installed_package.read_text(encoding="utf-8")), package)
         self.assertFalse((self.project/"docs/workflow").exists())
         self.assertEqual(cli(ROOT/"Install-Codex.py", "--project", self.project, "--doctor").returncode, 0)
         rolefile = self.project/".codex/agents/unity-plan-reviewer.toml"

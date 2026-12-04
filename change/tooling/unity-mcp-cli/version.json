@@ -41,11 +41,25 @@
         "06-knowledge-update.md",
         "07-spec-delta.md"
       ]
+    },
+    {
+      "version": "v0.3.0",
+      "date": "2026-12-04",
+      "type": "minor",
+      "description": "随脚手架默认安装 Pipeline CLI 并在目标工程验证",
+      "status": "archived",
+      "taskId": "pipeline-default-install-20261204",
+      "outcome": "done",
+      "path": "change/tooling/unity-mcp-cli/tasks/pipeline-default-install-20261204.md",
+      "materials": [
+        "06-knowledge-update.md",
+        "07-spec-delta.md"
+      ]
     }
   ],
-  "currentVersion": "v0.2.0",
+  "currentVersion": "v0.3.0",
   "status": "archived",
-  "description": "在同一 ParrelSync 副本配合使用 MCP 和 Pipeline CLI",
+  "description": "随脚手架默认安装 Pipeline CLI 并在目标工程验证",
   "managedFiles": [
     "06-knowledge-update.md",
     "07-spec-delta.md"

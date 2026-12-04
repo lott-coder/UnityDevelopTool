@@ -82,6 +82,9 @@ def check_receipt(file, project, token, version):
         raise ValueError("Compile receipt does not match this installation: " + str(file))
     if result.get("passed") is not True:
         raise ValueError("Target compilation failed: " + str(result.get("detail")) + " | " + str(file))
+    if version.startswith("2021.3.") and not any(
+            part.startswith("com.unity.pipeline@") for part in result["detail"].split(", ")):
+        raise ValueError("The target compile receipt does not confirm Unity Pipeline: " + str(file))
     return result["detail"]
 
 

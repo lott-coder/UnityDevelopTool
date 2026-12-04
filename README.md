@@ -21,7 +21,7 @@ Set-Location 'D:\DevelopTools\UnityDevelopTool'
 
 导入默认仅供本机使用。团队 `AGENTS.md` 由本机 `AGENTS.override.md` 引用，项目档案写入 `.unity-tools/`。工程内的 `UnityDevelopTool~` 保存独立安装副本。在工程根运行 `python UnityDevelopTool~/Install-Codex.py --project . --doctor` 可检查本机安装。
 
-安装器为目标工程部署 Unity MCP、自动启动包和 ParrelSync，等待该工程脚本编译通过并核对三个插件已加载后返回成功。已打开的工程使用当前 Editor，关闭的工程使用匹配版本的 Unity 批处理。可用 `--editor` 指定 Unity 可执行文件。`--doctor` 只检查安装文件。打开工程后 Editor 自动连接本机服务。可用 `unity-mcp instances` 核对工程名。[Unity MCP 和 CLI](脚手架/UnityMCP/README.md)
+安装器为目标工程部署 Unity MCP、自动启动包和 ParrelSync，Unity 2021.3 同时补齐 Pipeline，Windows x64 自动准备 CLI 客户端。安装成功会返回本工程脚本编译和插件加载的回执。已打开的工程使用当前 Editor，关闭的工程使用匹配版本的 Unity 批处理。可用 `--editor` 指定 Unity 可执行文件。`--doctor` 检查安装文件和 Windows x64 客户端的命令支持。打开工程后 Editor 自动连接本机服务。可用 `unity-mcp instances` 核对工程名。[Unity MCP 和 CLI](脚手架/UnityMCP/README.md)
 
 在 Codex 中从目标工程根开启新聊天。普通任务可以直接说“查一下旧档迁移规则”；完整流程明确使用 `$unity-workflow`。查询直接答复。代码改动记录进入 `change/<module>/<subcategory>/`，已确认的行为规则合并到 `spec/<module>.md`，可复用经验从 `knowledge/<module>.md` 进入。按功能可独立查阅或预计将扩展到多条的内容，从第一条起在模块目录内按主题归档，原模块文件作为索引。[三层归档操作与示例](AI工具链/归档/格式.md)。代码改动的档案需要保存在工程外时，使用用户目录归档。
 

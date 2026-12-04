@@ -11,7 +11,7 @@
 | [Prefab 检查 UPM](Prefab检查/com.unitydeveloptool.prefab-audit/README.md) | 从磁盘安装后可选 Prefab 或目录，递归查缺脚本、显式必填引用。项目专有的 Spine 等资源规则继续用原检查器。 |
 | [Unity 测试入口](验收/run_unity_tests.py) | --editor、--project、--platform EditMode 或 PlayMode；每次创建独立 XML 和 Editor 日志，空用例或失败不会返回通过。 |
 | [Unity MCP](UnityMCP/README.md) | 在 Codex 中按实例查看活动场景、层级和组件，根据结果继续操作。终端里的 `unity-mcp` 使用同一通道。 |
-| [Unity Pipeline CLI](UnityCLI/README.md) | 用 PowerShell 对指定副本执行可重复的命令，读取 JSON 和退出码。提供 Windows 客户端入口及可选的 Unity 2021.3 兼容包。 |
+| [Unity Pipeline CLI](UnityCLI/README.md) | 用 PowerShell 对指定副本执行可重复的命令，读取 JSON 和退出码。Windows x64 缺客户端时自动安装。Unity 2021.3 自动补齐兼容包。 |
 
 功能示例单独拷入测试工程；UPM 由需要它的工程主动安装。三方依赖、Luban 输出、生产存档均遵循宿主约定。发行包的 测试/ 用于验证工具本身。
 

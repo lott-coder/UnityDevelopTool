@@ -27,7 +27,8 @@ class InstallCompile(unittest.TestCase):
             self.assertIn("-forgetProjectPath", args)
             self.assertEqual(args[args.index("-projectPath") + 1], str(self.project))
             token = (self.directory / "request").read_text()
-            receipt = dict(project=str(self.project), token=token, unity="2021.3.53f1", passed=True, detail="plugins")
+            receipt = dict(project=str(self.project), token=token, unity="2021.3.53f1", passed=True,
+                           detail="plugins, com.unity.pipeline@0.7.0")
             receipt.update(changes or {})
             if emit:
                 (self.directory / (token + ".json")).write_text(json.dumps(receipt))
@@ -39,7 +40,7 @@ class InstallCompile(unittest.TestCase):
         self.run_batch()
         for args in [dict(emit=False), dict(code=1), dict(changes={"passed": False}),
                      dict(changes={"token": "old"}), dict(changes={"project": str(self.project / "clone")}),
-                     dict(changes={"unity": "wrong"})]:
+                     dict(changes={"unity": "wrong"}), dict(changes={"detail": "plugins"})]:
             with self.subTest(args=args), self.assertRaises(ValueError):
                 self.run_batch(**args)
             self.assertFalse((self.directory / "request").exists())

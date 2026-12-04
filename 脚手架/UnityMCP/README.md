@@ -38,6 +38,8 @@ unity-mcp --instance $instanceHash scene active
 
 ## 4. 直接调用 Unity Editor CLI（Windows）
 
+需要对已打开的 Editor 运行 `command editor_status`、采集 JSON 或执行脚本时，使用 [Pipeline CLI 脚手架及 MCP 分工说明](../UnityCLI/README.md)。本节的 `unity.cmd` 用于启动 Editor 进程。
+
 在当前终端把 `UNITY_EDITOR` 设为与工程 `ProjectSettings/ProjectVersion.txt` 匹配的 `Unity.exe` 完整路径。以下路径是示例。启动器会转发参数和 Editor 退出码，可以先用 `-version` 核对版本。[Unity CLI 启动器](unity.cmd)
 
 ```powershell

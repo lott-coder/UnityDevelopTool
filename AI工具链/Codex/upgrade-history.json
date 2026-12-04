@@ -1,12 +1,17 @@
 {
   "files": {
+    ".agents/skills/unity-gameplay-discovery/SKILL.md": [
+      "bca06ee5b0926162d4db44a81767a52ece60c1b4b42289bf01662782684da138"
+    ],
     ".agents/skills/unity-knowledge-get/SKILL.md": [
       "1a3d34c744e31d448bb8fd0f570833bae5b097c7738a13e38a36ce59f2167de5",
       "4792857051c22b92ffae0a54af7865ec0819a3c43dd8bc8315e91c22cdf39038",
       "947006313c81a5611ca02450f7fd6fae5ed7427d4c288728970c33b3d2920a17",
-      "cfd824d288d7b9c29f8306021d866a346e000acae4885a05e3cc2928d315fc23"
+      "cfd824d288d7b9c29f8306021d866a346e000acae4885a05e3cc2928d315fc23",
+      "ec591659268d19b1e48c1e54f26c26c820c37b4529096b5082e80763f8842aea"
     ],
     ".agents/skills/unity-knowledge-get/scripts/find_notes.py": [
+      "394ba09686a602597ac4e68dbb736598356d1bebbf15e78aee4e4afacbd70f62",
       "77045862c409642314e47e6727bc495b0e04c3a401c7b264485fb9a27c5816f6",
       "b6732f804c4837dbc8f123845a636572211a0fbd810bc64e98252dea6061b234",
       "bf2d727926ad41dc1f09eea0b51824f46d066d6e976ba1836eaa1cef2ebb3382",
@@ -15,19 +20,33 @@
     ".agents/skills/unity-knowledge-set/SKILL.md": [
       "4c8f2174edf856250dbc539c7bf43c40120c89b11fac477b9cb6378f8b17ee6e",
       "da6492722a2c1444ed2b99effe72cf879c89578aefe2d0b1e38088aff2accb83",
-      "f2ef838ff206ac65aa3f5853274a938da17f9bcaf95b3d7867ea68c4dc833a1f"
+      "f2ef838ff206ac65aa3f5853274a938da17f9bcaf95b3d7867ea68c4dc833a1f",
+      "f713dd8ed587d9df135ebd5de17ba2f13d0925fc130ef0b7732533087d7f8a35"
     ],
     ".agents/skills/unity-perf-benchmark/SKILL.md": [
+      "52e51499ddf44807ed1d62f043a86d923d72942bba4f180a4d91844ff730ea06",
       "6551c122e372c24013bf3c18b769a2fa839a4360c1d8c82589bbbfe93a3770e9"
     ],
     ".agents/skills/unity-project-setup/SKILL.md": [
+      "11c1e00769fd421b1fe1aad9f1017c379fd9597ee7d8200a659d68177fc2216f",
       "19638589caa411e141b5f942cc5b2df9f0b39a01c614424d694e3c6ce01115c0",
       "c96ef60672a9ca2093761c4a39bb2c2284a5f959bde710da0e4197fdd6f319f8"
     ],
+    ".agents/skills/unity-project-setup/references/project-baseline.md": [
+      "60e7e64a592c55965468a9f45608216b0702f5b59985fba35731189870d19933"
+    ],
     ".agents/skills/unity-project-setup/scripts/inspect_project.py": [
+      "4b67d27c804d6e86530f2b915faec11c627bf27806f6f3d5559e66ea8cdd2c09",
       "cc5b04b722fa04403689d8cf44ab87e1324924de6fec38d988a564425b0fd176"
     ],
+    ".agents/skills/unity-systematic-debugging/SKILL.md": [
+      "998871f051096cf5d90b2f11e718805f3ac8dff7f16cc6e3a45587544540958a"
+    ],
+    ".agents/skills/unity-technical-design/SKILL.md": [
+      "6b52bdafb0e25a36a0d45ad0e51f3138a73f3325007def2f34c1774dc714f722"
+    ],
     ".agents/skills/unity-verify-completion/SKILL.md": [
+      "1da633ab95ca661911b0e05f8f6a7ae1434c2f40de68472f0deac3e8b892605c",
       "1fa27c8716194864a987d016f4d27ca4d48c44e97574af0cc71ff13177e4a7d7",
       "4a90986fdebaf373ac11e6529e48b8b606db240e99a5c2b0aafe8da6fbd6f36d",
       "50c0596efbd447229d7732d8797256613d16682980ac29977526e491058b7d89",
@@ -42,6 +61,9 @@
       "55cf5bbbce210bf7e978025111e4aedecec388d6a77275a7732aad9be4cdd8d3",
       "bb9fe45a26049f3e84b3c2ebd8e0314e4548c52c84ec57f364e21207294edfeb"
     ],
+    ".agents/skills/unity-workflow/agents/openai.yaml": [
+      "a07c87d839c9fb9412ae4fe989a1b02e00afa192fe8c156c6ebb8d324d171cbf"
+    ],
     ".agents/skills/unity-workflow/references/specs.md": [
       "6182aa6d697b040a2edf0c7bc16fe484019366f8f8932c74b2c788b04c7abb6f",
       "b165eac8ef9aed21a1a7260935697232789618a7bd5af41c9d983ff53df9a47f"
@@ -55,23 +77,29 @@
       "8b7296b6ca0bd24f2754b3e99603989395562ba6418bc52d27ee4799f2b80916"
     ],
     ".codex/agents/unity-code-reviewer.toml": [
+      "17d19d6f4e3edf617a7081f0a8d20a421638c3dae51bcce18d1684be17f131c4",
       "3d71634083a794616b45ec94a50c056266787e879d6c7d0629936609b68d62db",
       "b9b88b5b4a5934ec1a7a8c0e32faa4200150b08fc8ce7a8e2223f5451eddbd72"
     ],
     ".codex/agents/unity-gameplay-designer.toml": [
+      "b1fc25ccc4fdc38f6ce7e4dd5df7dc6ea64a29e86fad2a2f56c64ee48d085e88",
       "f953ed715eb5af5b5840b153b71392758330796ac740fb112740f91b0bf1cf1a"
     ],
     ".codex/agents/unity-plan-reviewer.toml": [
       "5a19285b0593cfd2d4c01c29c4b567d157d6eb7a0baea7729b982592e0671cc9",
-      "66c9df1d8bfc6bf35c9740c598f3439b5aa44aa42e7f41cd2cf4073a0e08a809"
+      "66c9df1d8bfc6bf35c9740c598f3439b5aa44aa42e7f41cd2cf4073a0e08a809",
+      "aa78d1d6d8fbe44876f33c3177ef78ac4ae54ad7efa9f9007b8a37c01d782a04"
     ],
     ".codex/agents/unity-prd-reader.toml": [
-      "09fd5400514671aa73fa3257d76f39a9da5cfbce67833186d670299060b93fbc"
+      "09fd5400514671aa73fa3257d76f39a9da5cfbce67833186d670299060b93fbc",
+      "d20d754e8c286304b8aaa3b12629ac3e9c706ca5cb491b70cf52e69b93eae0d1"
     ],
     ".codex/agents/unity-systems-engineer.toml": [
-      "1e17aac0b9ced0b2461fb89887abdc188816619335f3e6f9bc8c1a097974f1d5"
+      "1e17aac0b9ced0b2461fb89887abdc188816619335f3e6f9bc8c1a097974f1d5",
+      "27e9c17fc4db319bdaacc25f33c2e3878d3ac94209143df6af49a337d59bdbfe"
     ],
     ".unity-tools/README.md": [
+      "10eeb30e05aa9a2477effa9e45f0d0d904025a02c1c9b984ca5bb9d57750f71f",
       "3d06b92f8949715f3ee0a92ae2c7a7ff4f317481066d11c7e3d57c029e7b9669",
       "50ceba3a44d129f595720c74264a58cb179bf90feb98d51189765c0ec6e29020",
       "a501bb898357b1c5e4db2049a1b18a4650d6a16f1ae77276d8467c11b24e3e59",
@@ -80,7 +108,8 @@
     ],
     ".unity-tools/UnityTools.ps1": [
       "12bbc1fb16d1ac1597a209b7754582ec0d23bf67963497dfe79961fb70c3e377",
-      "5354cdce1a736e8f02d1843df3fa464cd76003e9264b7b382fb8a3693069df3f"
+      "5354cdce1a736e8f02d1843df3fa464cd76003e9264b7b382fb8a3693069df3f",
+      "5dae72d24fc901412ca03492c481a4160567aceda747d6e37537457836df6fde"
     ],
     ".unity-tools/archive-format.md": [
       "100bfefd9121cb14c366d5e39fb6fe97a8002bf00aa952435562c5d2b6a78aad",
@@ -95,6 +124,7 @@
     ".unity-tools/archive_layers.py": [
       "42c01e1b3cab0023c7baccaada6996fb1914e0d57cffde55659ca31a1c03dfec",
       "6d7833ad9909c584258b4d1c392c76e037d7c5f5d30ffb2c3a40b4d90162e7ec",
+      "82aa58a4ac537ac5ed6df73f91336b2bcb2020cc982b5ad9fa14fb81126bc0ad",
       "83d1ca9872872a791bb63d5c16c437e2d3efed545e74ba8dc8032ff38910512b",
       "8df5d092bcc550b7385558917dfde763d3023659b72e2998b86da259482793c1"
     ],
@@ -105,7 +135,17 @@
     ],
     ".unity-tools/archive_store.py": [
       "1e6a8c87ca929d6bc164795690b9947e72dbd6dd4d04ea8ca61bc10e6b7d31ca",
+      "6fa2ae78afa666162c33d39525b23569463fb17a44a69210b6e6395d0f8632f2",
       "d5808e57d5fb98188c1209c55cc6ebe42b22d7cd440293028bf859507bf2615a"
+    ],
+    ".unity-tools/archive_topics.py": [
+      "87da2dc3fec5fb00a98a1fd8fd2eb9da9db0df1f74a717c1ceebed874e99e715"
+    ],
+    ".unity-tools/editor-lease.md": [
+      "f9b72c4bfc87dc81e411ef81383b4a29fc294ebdd74123913f123cbb5353ea06"
+    ],
+    ".unity-tools/editor_lease.py": [
+      "0289372b059df1ff72671f79a73454e18226c0c4d865989875e0e4ef2552fa01"
     ],
     ".unity-tools/task.py": [
       "5e9f7329118a891e477f79b17272bb027d99b3f675b5663202bb65890b620d3c",
@@ -116,55 +156,192 @@
       "fb0701e49bd8d8c0a4748f125b0748452f4911041419be5d5296d8a08012d1bf"
     ],
     ".unity-tools/开发规范/00-tools.md": [
+      "4ad06cc7bbfcb965ca2b2b3ee20de8ba221a57ff6c22da81bd2a3bf81012b019",
       "c8663a56a61cbdc1fa455290911a3acf12eb5c2aafe3ebd607304813e4149f99"
     ],
     ".unity-tools/开发规范/README.md": [
+      "a54161ba8620b0a3e0514c7e734aa0ed06b8451f6f98b4a9ea6a491e2a735fb1",
       "d419c1ed7a08ad1f9221f05d3cd39c300c05636e7eb010888c078d64a060c22d"
+    ],
+    ".unity-tools/开发规范/Unity项目源码惯例.md": [
+      "b6cbec55901506781019824659fafaec9b4642d10580693508390ac66643b0f4"
+    ],
+    ".unity-tools/开发规范/architecture.md": [
+      "f3e29b6dbe088d5fa77c7decfcfcabb943a26498f2f3abe247053d22042c7970"
     ],
     ".unity-tools/开发规范/build.md": [
       "b9c962359b4a4dc91cc2906f5606ea29ab2083510d3db050efbba16bcb179343",
       "ce2f4e687e3ec53be991fd9a400e417ab919d4914324b9225708ee937742fed0",
+      "d0227a6d960b463bb8fbb8082e7c463bbc04f4ee73bc800faa1f0ea27d167ec8",
       "f2a5505ed1d9209a5b5d6e147c2d2548b6ee0e433c17b1b856176be72933168c"
     ],
+    ".unity-tools/开发规范/code-cleanup.md": [
+      "8b54a7da766a998d53ac8ba57e2b64d9658914ef458d319a020bb3d90fc75368"
+    ],
+    ".unity-tools/开发规范/csharp.md": [
+      "92b803d2238794b806627b9fa0a13bd4ffcefa08a480e59bf1c7c4352c410814"
+    ],
+    ".unity-tools/开发规范/naming-convention.md": [
+      "26ff3975cf96cb250d853e69d3aa3a1f9eae6dd1beca64342c4eb982f6eccfde"
+    ],
+    ".unity-tools/开发规范/performance.md": [
+      "8411297a9db37406f975b2806d191b06fa9b14855b15af5b043eecbe782bcf98"
+    ],
+    ".unity-tools/开发规范/project-structure.md": [
+      "8383391f0728018b17f6b97b96d9667f85228e27612ede0cc195fe1dcf2013f4"
+    ],
+    ".unity-tools/开发规范/quality-gate.md": [
+      "60442284cfd071aa3a706441d38a740b0cbb8bf022c9a8334f105215958432c1"
+    ],
+    ".unity-tools/开发规范/shell-best-practices.md": [
+      "c28b4f810a13aac1ac59fca698e2478c0ac83991902f30158cc230f1c05e7e66"
+    ],
     ".unity-tools/开发规范/skill-agent-usage.md": [
-      "301bde6f2692afb033dfe18687323c8b4e6375c8a9cf80b42aaa447b9ccecbe4"
+      "301bde6f2692afb033dfe18687323c8b4e6375c8a9cf80b42aaa447b9ccecbe4",
+      "50598e24ac374d035bc2007cd95cc034d6a7e55206d7d425c87a0332a2017169"
+    ],
+    ".unity-tools/开发规范/unattended-safety.md": [
+      "4e71a1645981caeb0621fd1767a369b5615f43fe8b70b03891fc08f86e085cf1"
     ],
     ".unity-tools/开发规范/unity-模块模板顺序.md": [
-      "778b7705a05fa2b9e5d340977944d595808a41476bdfede45d9519bb9abf5894"
+      "778b7705a05fa2b9e5d340977944d595808a41476bdfede45d9519bb9abf5894",
+      "e59d7611077143f957941aebf8800bb620e61706d54cdd85e13d54ebdec7bea2"
+    ],
+    ".unity-tools/开发规范/unity.md": [
+      "f2fd928e7e55f52064f2f1ca1d429addfed9c54d37fe7c96a15446779340d517"
     ],
     ".unity-tools/开发规范/workflow-execution.md": [
       "01573cfaca96a286d1c171a7d9980489b3bfd6660844523283f6ad2a88c769ec",
       "15490569b112bf0ba625ae083e014f3cbd84d4e23c314f1af55a360dd514e8b8",
+      "927f937cd28f51ceeab6840a5c548e0298ae89371ec3d95e3cb73678379bc232",
       "af228fd6c14ea176a6a04133d5b78657be7bceea9803aa0806d0ec0b101f2144"
     ],
+    ".unity-tools/系统设计/02-变现与内购.md": [
+      "62335330a76c93f41358efef1ef956aaa83403c67b6a28774b792ab6af0bf491"
+    ],
+    ".unity-tools/系统设计/03-留存与奖励.md": [
+      "aebe615ef374fb165cc3225dd7b4967efa3e1a5dde0c7285b47c31b858858902"
+    ],
+    ".unity-tools/系统设计/04-社交与运营活动.md": [
+      "d30562a633f4318dc920cf612d220cb720c8c0f55da82f8bd84611def6383564"
+    ],
+    ".unity-tools/系统设计/05-权限与数据埋点.md": [
+      "c8be85c0acf340ff1821408748d73f93ff4b65d0560780d39534e8724d49a87b"
+    ],
+    ".unity-tools/系统设计/06-可复用规则与事务.md": [
+      "c637922d9959507dab93eeb28e616f92fd9fee47f47224784b1632a37c206134"
+    ],
+    ".unity-tools/系统设计/07-chef-master项目案例/收据与配置.md": [
+      "7003dc13385cfd8f2c83bc01a45aead242b7c0542ad22f9a415cfb56c315eee2"
+    ],
+    ".unity-tools/系统设计/08-jump-power-squishy-escape项目案例/质量与旧档.md": [
+      "a79369819c088efa4f4783d55fa9bd1697e104f87f09a67d6dfd5ffac246ae14"
+    ],
+    ".unity-tools/系统设计/09-fill-hole-with-ducks项目案例/回合终态.md": [
+      "f30774b9be9a4c9176547ed7fcbf09f37c5fba51f9cf346cd8a97b352e5bb492"
+    ],
+    ".unity-tools/系统设计/10-pixel-beads项目案例/多实例契约.md": [
+      "1c84717b0e1a7e4a2d1d15b9ea6c723f95fb5a01f0afcdfcb06e0ca22cbb9127"
+    ],
+    ".unity-tools/系统设计/11-性能测试与基线.md": [
+      "92c44b146fd017975e96c0a59cb93f25bf22eca59031291c71cf15d4b58a1032"
+    ],
+    ".unity-tools/系统设计/12-设备输入与动作分派.md": [
+      "dd2ae0e60f0e659b7ce630251b96274b68d57471a617c475c7fecab1fcf19b43"
+    ],
+    ".unity-tools/系统设计/15-稀有度与数值配置.md": [
+      "5159081ccab3d5f01aca3edb966c404ea80da768c7223a02bd574c0ca1dc4ef2"
+    ],
     ".unity-tools/系统设计/16-配置表桥接.md": [
+      "a4a169c7932e214e0bdaca3dbf7a0d29a4f5f7757555b612473d076b6c5c9724",
       "e23dd5ed48a029d4f183d7d5e1a8e627e20d4f558df35eeed2c0bbe616bbd726",
       "e30a74cd13653f907b2ad3252b721868cbb5c91c72a29c610fb3f9c917afc0c3"
     ],
+    ".unity-tools/系统设计/17-授予链与唯一写入口.md": [
+      "d23bef5d62f57ae2bdee33fa58139e9fded2b3b5045df88378556d15393e15c5"
+    ],
+    ".unity-tools/系统设计/18-事件目录与跨域通信.md": [
+      "e39962b2d77bf2f6b1817da3a5fb231d021c4c06c62ec9c7ad2136036794ac7c"
+    ],
     ".unity-tools/系统设计/19-GM与Play验证.md": [
-      "05ab81a8dea974c6a83ccff07ebb11541f6aa4524dabeb64bf14a4420160de73"
+      "05ab81a8dea974c6a83ccff07ebb11541f6aa4524dabeb64bf14a4420160de73",
+      "13d2d57baaed20224abd76e5e4693eb6860bf22fb010b80677d60f4b9e02a654"
+    ],
+    ".unity-tools/系统设计/20-Unity项目源码案例/README.md": [
+      "77c6b4e021beda88072d8e879ef42d59bf528a017d92ae44b0de8e377d96b377"
+    ],
+    ".unity-tools/系统设计/20-Unity项目源码案例/战斗组合与持久化.md": [
+      "c7786c1bd1b22b6e29650ee2f73da60754d6448f56300a4c77510979ec15f844"
+    ],
+    ".unity-tools/系统设计/20-Unity项目源码案例/棋盘与关卡.md": [
+      "71c1b4a08c37ecd25ab72b3e36fc2bd355169ab2eaa9e2f88064dccb784ec919"
+    ],
+    ".unity-tools/系统设计/README.md": [
+      "54d736a9be30701d5019fc9a6d8d44521488277cd7163ae40c9b8f51e4affae8"
     ],
     ".unity-tools/脚手架/ExcelToUnity/README.md": [
       "1d1de1d12429e90bc8e23ae9e2d34bb2b6f30500112fc2b167ad476e658cccd2",
+      "3ed00483c9d56cd3d9e0b5785a9d04a0d29b4cd2d3f9a590e41d7c7a977e15c8",
       "62f8b346d7c0c38738abd59c73a639eafac5c711f77cf28a9758585f38088ae9",
       "c8dbbcb0c7e1b9c9a645444cf203afdd6e9caacc969f2e0486c2bd5b65211135",
       "d1b6915d579b9cb807aabbe182e0514c088f813f3a425751a8a957bfa70edec1"
     ],
+    ".unity-tools/脚手架/ExcelToUnity/UnityConfigTable.cs": [
+      "15b6fda9821b1f26e32d71a43d6f78f65f554e3cb09d94d0d8be1b8bf559bdee"
+    ],
     ".unity-tools/脚手架/ExcelToUnity/convert_table.py": [
+      "22ad9bdd039e4c20c76ad83dc8a1d0a10bedb9f480a93c740ad4fdf9dfe5163f",
       "5ae4e2988ce52c4b8eb9510196b05beb2f0b54c0090c4732eee0955da83a3c37"
     ],
+    ".unity-tools/脚手架/Prefab检查/com.unitydeveloptool.prefab-audit/Editor.meta": [
+      "cce16404712cd2d1e241727e5316975cd495821de75800f78b2c86f947575754"
+    ],
     ".unity-tools/脚手架/Prefab检查/com.unitydeveloptool.prefab-audit/Editor/PrefabAuditMenu.cs": [
-      "16c6223c15c34b7c325e742fa549572d4e0b5f749874ae1d45f62f9b0c39a3f4"
+      "16c6223c15c34b7c325e742fa549572d4e0b5f749874ae1d45f62f9b0c39a3f4",
+      "18baeedf51fc30c26caa1bf4c184601d499769a0b37508601d78b7b0afc713c4"
+    ],
+    ".unity-tools/脚手架/Prefab检查/com.unitydeveloptool.prefab-audit/Editor/PrefabAuditMenu.cs.meta": [
+      "08e6f947f8bc6057d5d89f16818e468ebd271bbf196854d3fae9bdfea0aa3b1f"
+    ],
+    ".unity-tools/脚手架/Prefab检查/com.unitydeveloptool.prefab-audit/Editor/UnityDevelopTool.PrefabAudit.Editor.asmdef": [
+      "4f98a113efb76c779aa6319910ecbfd9c77d374bfe2df048be3047de3684ad52"
+    ],
+    ".unity-tools/脚手架/Prefab检查/com.unitydeveloptool.prefab-audit/Editor/UnityDevelopTool.PrefabAudit.Editor.asmdef.meta": [
+      "89c10cd15659025cf273a9c1256a09e85aff2ee17154baa0216d7a8d80bd540a"
     ],
     ".unity-tools/脚手架/Prefab检查/com.unitydeveloptool.prefab-audit/README.md": [
-      "ed77390aff66cb1680ff576c194dd8b9fa65faa0a0ff9478e67212ddceab2c6c"
+      "ed77390aff66cb1680ff576c194dd8b9fa65faa0a0ff9478e67212ddceab2c6c",
+      "ee8b4edef7b76a76fd63487974f0ea5d293533f80fa96c54337feec48fb038ae"
+    ],
+    ".unity-tools/脚手架/Prefab检查/com.unitydeveloptool.prefab-audit/README.md.meta": [
+      "c9d3e08b7326580001fbe0c9a4497e2e02c8e33a55d4d36789a7006ca8b9a1a1"
+    ],
+    ".unity-tools/脚手架/Prefab检查/com.unitydeveloptool.prefab-audit/Runtime.meta": [
+      "1977a86fefc9c798e7ee638676d43ea9d97c563757b80a5a82f8845272b61127"
+    ],
+    ".unity-tools/脚手架/Prefab检查/com.unitydeveloptool.prefab-audit/Runtime/PrefabRequiredAttribute.cs": [
+      "76b7b1ec459ddd8c8688a17d56b4f688eb540cf0fe7e9f6f6856af847a53cb76"
+    ],
+    ".unity-tools/脚手架/Prefab检查/com.unitydeveloptool.prefab-audit/Runtime/PrefabRequiredAttribute.cs.meta": [
+      "5388c5089a440043ea4a9a2e3c5725422326c93d79dd79397806bb8b077a02c0"
+    ],
+    ".unity-tools/脚手架/Prefab检查/com.unitydeveloptool.prefab-audit/Runtime/UnityDevelopTool.PrefabAudit.asmdef": [
+      "ffa54f797563222e3883a429d31a3b8e4f3e5c80da02b9035fcf5168113e0631"
+    ],
+    ".unity-tools/脚手架/Prefab检查/com.unitydeveloptool.prefab-audit/Runtime/UnityDevelopTool.PrefabAudit.asmdef.meta": [
+      "430f540ef72fbb94ecdc07b0cd08ec949e9c18bb4392528cc3e6c601fc1d3a01"
     ],
     ".unity-tools/脚手架/Prefab检查/com.unitydeveloptool.prefab-audit/package.json": [
-      "073a9eb8fee35b16ec68620a90ba5382b4b053337752daf9d280a63fb3e16205"
+      "073a9eb8fee35b16ec68620a90ba5382b4b053337752daf9d280a63fb3e16205",
+      "2c4f13168351bb423e0a862afc135377dce1d2694d85a9fb0b29bf00cca6c183"
+    ],
+    ".unity-tools/脚手架/Prefab检查/com.unitydeveloptool.prefab-audit/package.json.meta": [
+      "7e5c30a03945c8d8f462f9a36cd3d23c2d7587e7339ac734ba34e48ff04ea515"
     ],
     ".unity-tools/脚手架/README.md": [
       "0a75aed0bff1fa4ecec0b6fc304e03bd31f65a3e8869a7d9f5e181f11f738f3f",
       "25d3a463afa324ee3a521696d419ea58f4edcbdd97a9a17de8feb3f847b13e90",
+      "35252461bc0df0c5d83addd20cd8357e54b3954e5536850d86dd282c3ab4cff1",
       "528643eb29b8183fc03c566b5c6d344eabddfae0d0d97c883b2b4d54cf8c059a",
       "6d0bdff3273bed415d2baa14f6dc02f155d1a438bb01914da86d4ab3cbf6d248",
       "ab5d82da08247796253831f4f16c1325de9e9c76972a2dc46f94e9227ad18646",
@@ -177,38 +354,168 @@
       "eff9f1b3bccf6587caa671213e2a7d80278e79784921960f501445ef0ba68f8b"
     ],
     ".unity-tools/脚手架/UnityMCP/README.md": [
+      "7f022a39eace7dc219a5cd2f12fbf77d452f2d6f6ebfe21eaa7e918997c6806a",
       "b8ffdb51159a2dc2cbef7d1c7620712d53c6b9d276ea0c4394dd7035a40ee58e",
       "ddd60e39600c8698bc07e504435dcc6a5f199f68754a3837045e1173f38554a0"
     ],
+    ".unity-tools/脚手架/UnityMCP/Set-UnityMcpCli.ps1": [
+      "252aca11f9e424a6dca9c28e71c80f62f4d1759651e6aa3fa224b07a5fb281b1"
+    ],
+    ".unity-tools/脚手架/UnityMCP/codex-mcp.toml": [
+      "eb21084424cd192e0bb84ca7ddc452f0c1dd470596ca7333c9beb500716a3a4f"
+    ],
+    ".unity-tools/脚手架/UnityMCP/manifest.fragment.json": [
+      "1f529dd33ece12f756104c3e442efebedd9684ed1cf985c748c6a2eb1bb81866"
+    ],
+    ".unity-tools/脚手架/UnityMCP/unity.cmd": [
+      "fe50917a306cae0267cfe399eb436108d5cb4daab2ecdf9d0845c37a8ebb248a"
+    ],
     ".unity-tools/脚手架/两阶段启动/README.md": [
+      "93acb370ae47653b363b761be74e906e7725e209ebae1116772d81e156727e1c",
       "9c6a9cb495f0d34af5ef52478131cf2f882a9bfc8608bc93681f6bb4549d95d1"
+    ],
+    ".unity-tools/脚手架/两阶段启动/README.md.meta": [
+      "bc72c0548d422bb8282dc15ad432e793f520bf359aaab5e5eab579240c08c4b3"
+    ],
+    ".unity-tools/脚手架/两阶段启动/Runtime.meta": [
+      "2c29982f8e7c04b47ec5553b5cb606a89c4242f21c52e26a2f9b15b65faaa69f"
+    ],
+    ".unity-tools/脚手架/两阶段启动/Runtime/StartupConsumer.cs": [
+      "afca7f642cd1763b4722583968d87371c9acf4a502b3096d21ebf5819a6c0a32"
+    ],
+    ".unity-tools/脚手架/两阶段启动/Runtime/StartupConsumer.cs.meta": [
+      "f781045de7e16b10ed1a42c838d9a18a6fb9b2ac6e95fa0453c4cfa2347d4c81"
+    ],
+    ".unity-tools/脚手架/两阶段启动/Runtime/StartupDemo.cs": [
+      "eac3469d7b99a08654e4f5ce36b58683db5ea3feec8e4c690141fa31841dbc00"
+    ],
+    ".unity-tools/脚手架/两阶段启动/Runtime/StartupDemo.cs.meta": [
+      "89d09e9acb20fbb5a071d0778ae019d7add75a0564b417d9db1224139cb05009"
+    ],
+    ".unity-tools/脚手架/两阶段启动/Runtime/UnityDevelopTool.Sample.Startup.asmdef": [
+      "201e8d0aeba241b4156b75caed710754e73867dcc3bd8305d58af434f4ab276f"
+    ],
+    ".unity-tools/脚手架/两阶段启动/Runtime/UnityDevelopTool.Sample.Startup.asmdef.meta": [
+      "077427dbc80785f5ac1af489a7110b278eefbb1734585b256edf5a9134b4cc1a"
+    ],
+    ".unity-tools/脚手架/两阶段启动/StartupDemo.unity": [
+      "2e94085827699ca1f61ab992a8ff6872b8910cc5e877a67938a0b37ee3b2975b"
+    ],
+    ".unity-tools/脚手架/两阶段启动/StartupDemo.unity.meta": [
+      "725a5ef336a5ebd7fc76d417d8da18bb0e63b8594e1c4a0eee2ae2f890a18d82"
+    ],
+    ".unity-tools/脚手架/两阶段启动/Tests.meta": [
+      "3156eda71ffdd1f0cd28c0aff64804575c651f1245d96ece6926834ff48f2d8c"
+    ],
+    ".unity-tools/脚手架/两阶段启动/Tests/PlayMode.meta": [
+      "ad59b4066ee7bec8472fc76a3bbbb4acea6e6e65ec08157eb7a6c619246a38f6"
+    ],
+    ".unity-tools/脚手架/两阶段启动/Tests/PlayMode/StartupDemoTests.cs": [
+      "e69f6096bc90005ee549c9a13bfdcbffa41c9ae971018cf0a7e3acb9e8a706ec"
+    ],
+    ".unity-tools/脚手架/两阶段启动/Tests/PlayMode/StartupDemoTests.cs.meta": [
+      "82e0d0e393ce68b07f06bec77d6adb5ff20fbb670f63a9ed8e61e0d3365747c6"
+    ],
+    ".unity-tools/脚手架/两阶段启动/Tests/PlayMode/UnityDevelopTool.Sample.Startup.Tests.asmdef": [
+      "21064650a9c60ed9687db0dec0f10acc3b08830c07d09e673979821aff98954f"
+    ],
+    ".unity-tools/脚手架/两阶段启动/Tests/PlayMode/UnityDevelopTool.Sample.Startup.Tests.asmdef.meta": [
+      "5b5f0d10bd3e4cc850147af6bddccc2b7be7cd6bda2f65c919619f8c8fcda985"
     ],
     ".unity-tools/脚手架/功能模块/README.md": [
       "1fd035c5a13a098963b031b23b23a41a9906d9ba82a6c4d93d94ae5e6f13eb86",
-      "4ec6a36f8cd6e8a80f550c2a7774b3cbcafc1c631b5c9ccb8c3096fcfae8ee72"
+      "4ec6a36f8cd6e8a80f550c2a7774b3cbcafc1c631b5c9ccb8c3096fcfae8ee72",
+      "7ea7682e6aead4c386f58bf30791749368d0cfec5cc72f99b1d3a3bd2c2fa33c"
+    ],
+    ".unity-tools/脚手架/功能模块/Runtime/StepCounter.cs": [
+      "51ad14110b5dfa49e63a3986d43178d1265f649bbbc1d085637f0be921be7a03"
+    ],
+    ".unity-tools/脚手架/功能模块/Runtime/StepCounterView.cs": [
+      "4134e22d4df243fa46c6687d7069cea6b5dd9a3f704acc0eb0ec28fb1b1ab130"
+    ],
+    ".unity-tools/脚手架/功能模块/Runtime/StepGoal.cs": [
+      "9ffe17d9732f0af0f93a2aac804cb73f9253409e6266c8330e8f7908f4e730b7"
+    ],
+    ".unity-tools/脚手架/功能模块/Runtime/UnityDevelopTool.Sample.Progress.asmdef": [
+      "ddaaa5398de0deeedadc486d7b13fd71d849576e6d281d229f6a5e3bd969ff3a"
+    ],
+    ".unity-tools/脚手架/功能模块/Tests/Editor/StepProgressTests.cs": [
+      "b98de9aafec378acd3e730ece2f92804818d163a83521ce19ce1b5bc9aca35f9"
+    ],
+    ".unity-tools/脚手架/功能模块/Tests/Editor/UnityDevelopTool.Sample.Progress.Tests.asmdef": [
+      "a1e0bd7ebcaaeb8164dd4edc0277438c0e1dbf087716a7249a5254e33e9452c5"
     ],
     ".unity-tools/脚手架/性能基准/README.md": [
+      "1e359ee312bda1b41bcccf05ca2ed199e8969bbcefd4c6df87cee601cc9c74f5",
       "5d1b2d4dea4068b83f8e3b17b7eadbd4a6682e267ac1fab7404a43fd596fbf79",
       "f3504a0eea9b5a17afee9540e7871963198aa988363856df28c88e50c702430d"
     ],
+    ".unity-tools/脚手架/性能基准/UnityPerfCollector.cs": [
+      "270dfd4342a19d36d3c07c7d558074fe4465dc3b0369205f26ee5c7dfe6c7b45"
+    ],
+    ".unity-tools/脚手架/性能基准/UnityPerfPanelWorkload.cs": [
+      "6c6b1aaf13ff18842233d5898c4e488fff9161a8b425aed394a4ee11b3a794b4"
+    ],
+    ".unity-tools/脚手架/性能基准/UnityPerfWorkload.cs": [
+      "9011696f7f0f98af3d0727d5350b679c9d3d64179beb42b1208eb3f221bf5df0"
+    ],
+    ".unity-tools/脚手架/性能基准/perf.py": [
+      "d0bb711a864be8684cb688850999089444b86d703753e5c36379f0f4b363d387"
+    ],
     ".unity-tools/脚手架/验收/run_unity_tests.py": [
       "0322057c5902007b5564e7c0bca9076eccb438d6e7a66100dbba5d3112368e9d",
+      "2fabf33ca3ccc2e6777d2ba4cc1534a9388eccc0e6601230e5e6c131f45a6cfd",
       "3c7c545ecc340417de6ba6afed8ff188f693332a7c40f1bd794614c8c271b301",
       "4f882fab42c97d4b0f56a4a975a77eba1099d68f8d5aa7b9e43ce1241e1de423",
       "9a4a209a34e4165796d8315359a640e128610e1f1e1a1e9ffd2872dae03445c3",
       "d1b2bc32a37b00e62c537df2d3e874a3fe5e406f367b96f6e365cf3296cf3eac",
       "dc779d734563cea815d4061213c701763b256f085112c2a2adb26f5ee44862cd"
     ],
+    ".unity-tools/设计文档/01-架构总览.md": [
+      "2a80b03bb43dc52b3b2ae456ae56f9e7f8bcaf6e0b3b5b374c9a4ff58a48fc4a"
+    ],
+    ".unity-tools/设计文档/02-模块通信契约.md": [
+      "daa30e793c034c90b22f85b4af41b39bb91e550ad688f51c5115d0cb2b021d2b"
+    ],
     ".unity-tools/设计文档/03-两阶段加载.md": [
       "07db59278d17f0fa6252b1e7162b4de50c53fdcbe2386eacab5bc056a7ea4447",
+      "254e00fcc46ea9cea235ce42168442f1bcc21a373f7fae03e24829650656e7c3",
       "63895498e9b7809bdb02082e2103ab90e19505c0956019a1452f034fa51ccfd0"
+    ],
+    ".unity-tools/设计文档/04-持久化与恢复.md": [
+      "c023ea4db4b1a1bf17b3c955c64ca221df26fd798adca390550f9270b0543480"
+    ],
+    ".unity-tools/设计文档/05-资源与工程协调.md": [
+      "300a6ce1db3e90c63bf64a39be724773f992000c69052b9a5aad35aa2eeda419"
+    ],
+    ".unity-tools/设计文档/06-模块化与拆分策略.md": [
+      "91d3ef0da184ccfba632db46e3b979b8ce8f3322b3e76923b0acaa9e6bc50974"
+    ],
+    ".unity-tools/设计文档/README.md": [
+      "27866c79a789b4c09cc3048b9282c4ce50256f5bc1b727c851b7f783a54bf9d4"
+    ],
+    "AI工具链/Codex/catalog.json": [
+      "e972b09cf639f075f6f73547e74bea82498ac3daaaf592ef95eaf9e26bf792b0"
     ],
     "AI工具链/Codex/install_compile.py": [
       "a80c02fb041ffd08e1f0f16b04940871fe8ca75977cda0e03e8ff1edc7fb27f8",
       "d8e41af3aee158affabfcb54ce535a594f99c5c369fdc4cb5c290e85cd4c4532"
     ],
     "AI工具链/Codex/local_install.py": [
-      "7655eea74b4dc4310d632832ebb0e254543fa25e9040e5574a9d64fbda6bb19e"
+      "7655eea74b4dc4310d632832ebb0e254543fa25e9040e5574a9d64fbda6bb19e",
+      "e46fcffd89ab04507e42852fc653718cc3ee5671cd76754bf8edadd3feb73058"
+    ],
+    "AI工具链/Codex/mcp_install.py": [
+      "fdabbc5760bef2dff90025af9c3c648923a36259b99de0ccfa027cbc75665d80"
+    ],
+    "AI工具链/Codex/parrelsync_install.py": [
+      "b144343965df2ba9987ba82e9e11e33f633a5da62f7c0bfb75802b22375db2f1"
+    ],
+    "AI工具链/Codex/upgrade-history.json": [
+      "8567ea7f89c879483896b8b466a552b56c3df337e1063f18e23c9b3097ce6456"
+    ],
+    "Install-Codex.cmd": [
+      "b4b2b1987d0a3d4ec1a973db5aaa81f71c9020b8f23bf26859ab07ebd3ea8c48"
     ],
     "Install-Codex.py": [
       "16a975c739e85c75e3973aae7a77ec840e1b57027427868c36dc63acf5c05781",
@@ -231,7 +538,17 @@
       "c4d9ccbd14fc48b4df3a183735f74a4339efd2e7a7173733fecd8e131c0f56fc",
       "ca0c4280432bb8042a6e6c73e111740a595bf876e612f0b367857aec07dcf5da",
       "ce383aedda0d261963854a10754e136f48c8dbdb58983dc4e971da27e5a99c1c",
-      "d0268f219e0ced552e2ab523f58767fc79e8814714140b74f9b218306d25aa1d"
+      "d0268f219e0ced552e2ab523f58767fc79e8814714140b74f9b218306d25aa1d",
+      "e55045794dd1db718699403875e62f2e935ef9a129ccbdb5901e292f92ead633"
+    ],
+    "Packages/com.unitydeveloptool.mcp-startup/Editor/McpStartup.cs": [
+      "d39dc9001fa9cb874cdbe6c45d56a87297752500c2842c5fb42abcf1586b3d3e"
+    ],
+    "Packages/com.unitydeveloptool.mcp-startup/Editor/UnityDevelopTool.McpStartup.asmdef": [
+      "50fc1dad3816986d11daab4d634d2ee8200d7da76657dc7caf5aa7e8485de840"
+    ],
+    "Packages/com.unitydeveloptool.mcp-startup/package.json": [
+      "394a102250adcc9b4778338535722b7ad40b0eb88376dbf2a8d301b5e790ab82"
     ]
   },
   "guidance": [

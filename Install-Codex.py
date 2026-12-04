@@ -90,7 +90,7 @@ def distribution():
     for folder, destination in trees:
         for src in sorted(folder.rglob("*")):
             rel = src.relative_to(folder)
-            if src.suffix in (".pyc", ".ldtmp") or {"__pycache__", "测试"}.intersection(rel.parts):
+            if src.suffix in (".pyc", ".ldtmp", ".ldenc") or {"__pycache__", "测试"}.intersection(rel.parts):
                 continue
             if src.is_file():
                 sources[destination + "/" + rel.as_posix()] = src

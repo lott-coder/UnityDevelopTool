@@ -27,12 +27,27 @@
       "materials": [
         "07-spec-delta.md"
       ]
+    },
+    {
+      "version": "v0.2.0",
+      "date": "2026-12-04",
+      "type": "minor",
+      "description": "在同一 ParrelSync 副本配合使用 MCP 和 Pipeline CLI",
+      "status": "archived",
+      "taskId": "pipeline-cli-mcp-20261204",
+      "outcome": "done",
+      "path": "change/tooling/unity-mcp-cli/tasks/pipeline-cli-mcp-20261204.md",
+      "materials": [
+        "06-knowledge-update.md",
+        "07-spec-delta.md"
+      ]
     }
   ],
-  "currentVersion": "v0.1.0",
+  "currentVersion": "v0.2.0",
   "status": "archived",
-  "description": "导入工程时安装 MCP 并自动连接 Editor",
+  "description": "在同一 ParrelSync 副本配合使用 MCP 和 Pipeline CLI",
   "managedFiles": [
+    "06-knowledge-update.md",
     "07-spec-delta.md"
   ]
 }

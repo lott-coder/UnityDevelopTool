@@ -33,6 +33,10 @@
 
 用户明确要求“项目补档”“补全系统档案”或“建立现有功能基线”时，使用 `.agents/skills/unity-project-setup/SKILL.md` 的项目补档入口。全项目请求按本工程实际业务系统核对覆盖，指定范围时只补相应主题。用户要求落盘的基线和一次核验记录是本次交付物。仅询问现状或请求预览时直接给出结果。
 
+## Unity Editor 工具选择
+
+逐步查看场景、层级或组件用 MCP；对已启用 Pipeline 的工程重复执行命令、采集 JSON 或按退出码判断结果用 [Pipeline CLI](.unity-tools/脚手架/UnityCLI/README.md)。两者配合时按工程路径核对同一 ParrelSync 副本，串行执行会改变 Editor 状态的操作。正式测试沿用 `unity-test`。
+
 ## 工程配表
 
 处理配表任务时，先按[项目配表说明](.unity-tools/脚手架/ExcelToUnity/README.md)确认该表的源文件、现有导出入口和当前目标的加载代码。使用 Luban 的表按本工程配置选择匹配的生成命令和工作目录。使用 Excel 宏、Unity 菜单或其他生成器的表沿用各自入口。

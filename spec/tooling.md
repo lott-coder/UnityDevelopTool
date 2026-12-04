@@ -25,3 +25,5 @@
 - [工程盘点](tooling/工程盘点.md)
 
 - [知识检索](tooling/知识检索.md)
+
+- [Unity编辑器自动化](tooling/Unity编辑器自动化.md)

@@ -41,10 +41,10 @@
           "description": "并发测试自动增建 ParrelSync 副本并同步三个工程"
         },
         "unity-mcp-cli": {
-          "currentVersion": "v0.1.0",
+          "currentVersion": "v0.2.0",
           "status": "archived",
           "path": "change/tooling/unity-mcp-cli",
-          "description": "导入工程时安装 MCP 并自动连接 Editor"
+          "description": "在同一 ParrelSync 副本配合使用 MCP 和 Pipeline CLI"
         },
         "local-install": {
           "currentVersion": "v0.3.0",
@@ -241,6 +241,12 @@
       "input": "b8ab3b3b284d394b68f519b1774d25faeb23fd7f839cb1e056a13b65f15e5728",
       "report": "7c4206a380efa864a350c378ef610bfd9ee3c4544fce662bf488b082c6a0714b",
       "path": "change/tooling/local-install/tasks/release-validation-20261204.md"
+    },
+    "pipeline-cli-mcp-20261204": {
+      "id": "pipeline-cli-mcp-20261204",
+      "input": "cb95301a9c68cb9609df2ef868898d4d4d751c79c1b8390cada9cca7808dc750",
+      "report": "5e40ef7b22424e4a8cd60b2c3aa19704ce170fac690602b06b77535628c72cd0",
+      "path": "change/tooling/unity-mcp-cli/tasks/pipeline-cli-mcp-20261204.md"
     }
   }
 }

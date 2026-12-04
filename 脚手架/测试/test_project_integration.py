@@ -145,12 +145,14 @@ class ProjectIntegration(unittest.TestCase):
         self.assertTrue(data.startswith(b"\xef\xbb\xbf"))
         self.assertNotIn(old_rule.encode(), data)
         self.assertEqual(override.read_text(encoding="utf-8-sig").count(REPLY_PREFERENCE), 1)
-        temporary = local_kit / "脚手架/README.md.ldtmp"
-        temporary.write_text("transient", encoding="utf-8")
+        transients = ("脚手架/README.md.ldtmp", "脚手架/UnityMCP/Startup/Editor/InstallCompilation.cs.ldenc")
+        for path in transients:
+            (local_kit / path).write_text("transient", encoding="utf-8")
         local_doctor = execute(local_kit / "Install-Codex.py", "--project", self.project, "--doctor")
         self.assertEqual(local_doctor.returncode, 0, local_doctor.stderr)
-        self.assertFalse((self.project/".unity-tools/脚手架/README.md.ldtmp").exists())
-        self.assertTrue(temporary.exists())
+        for path in transients:
+            self.assertFalse((self.project / ".unity-tools" / path).exists())
+            self.assertTrue((local_kit / path).exists())
 
     def test_upgrade_installs_svn_log_rule_in_override_and_standalone_copy(self):
         self.assertEqual(self.install().returncode, 0)

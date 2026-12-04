@@ -15,3 +15,5 @@
 - [项目补档](tooling/项目补档.md)
 
 - [团队适配](tooling/团队适配.md)
+
+- [Unity编辑器自动化](tooling/Unity编辑器自动化.md)

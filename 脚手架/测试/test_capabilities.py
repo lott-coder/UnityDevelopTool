@@ -4,6 +4,7 @@ import os
 from pathlib import Path
 import subprocess
 import sys
+import tarfile
 import tempfile
 import time
 import unittest
@@ -51,6 +52,16 @@ class Capabilities(unittest.TestCase):
             self.assertTrue((self.project/".agents/skills"/skill/"SKILL.md").is_file())
         for folder in ("开发规范","设计文档","系统设计","脚手架"):
             self.assertTrue((self.project/".unity-tools"/folder/"README.md").is_file())
+        pipeline = self.project / ".unity-tools/脚手架/UnityCLI"
+        self.assertTrue((pipeline / "UnityCLI.ps1").is_file())
+        self.assertTrue((pipeline / "Install-UnityCLI.ps1").is_file())
+        (bundle,) = pipeline.glob("com.unity.pipeline-*.tgz")
+        with tarfile.open(bundle) as archive:
+            package = json.load(archive.extractfile("package/package.json"))
+        self.assertEqual(package["name"], "com.unity.pipeline")
+        self.assertEqual(package["unity"], "2021.3")
+        self.assertEqual(bundle.name, f"com.unity.pipeline-{package['version']}.tgz")
+        self.assertFalse((self.project / "Packages/com.unity.pipeline").exists())
         self.assertFalse((self.project/"docs/workflow").exists())
         self.assertEqual(cli(ROOT/"Install-Codex.py", "--project", self.project, "--doctor").returncode, 0)
         rolefile = self.project/".codex/agents/unity-plan-reviewer.toml"

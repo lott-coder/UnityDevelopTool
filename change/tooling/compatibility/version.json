@@ -1,0 +1,25 @@
+{
+  "subCategory": "compatibility",
+  "parentModule": "tooling",
+  "versions": [
+    {
+      "version": "v0.0.1",
+      "date": "2026-12-03",
+      "type": "minor",
+      "description": "兼容原包旧档、结束设计草稿并升级 Caesar 工具",
+      "status": "archived",
+      "taskId": "legacy-compat-caesar-20261203",
+      "outcome": "done",
+      "path": "change/tooling/compatibility/tasks/legacy-compat-caesar-20261203.md",
+      "materials": [
+        "07-spec-delta.md"
+      ]
+    }
+  ],
+  "currentVersion": "v0.0.1",
+  "status": "archived",
+  "description": "兼容原包旧档、结束设计草稿并升级 Caesar 工具",
+  "managedFiles": [
+    "07-spec-delta.md"
+  ]
+}

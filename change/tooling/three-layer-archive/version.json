@@ -1,0 +1,41 @@
+{
+  "subCategory": "three-layer-archive",
+  "parentModule": "tooling",
+  "versions": [
+    {
+      "version": "v0.0.1",
+      "date": "2026-12-01",
+      "type": "minor",
+      "description": "启用原包 change / spec / knowledge 三层归档",
+      "status": "archived",
+      "taskId": "three-layer-archive",
+      "outcome": "done",
+      "path": "change/tooling/three-layer-archive/tasks/three-layer-archive.md",
+      "materials": [
+        "06-knowledge-update.md",
+        "07-spec-delta.md"
+      ]
+    },
+    {
+      "version": "v0.1.0",
+      "date": "2026-12-04",
+      "type": "minor",
+      "description": "可独立查阅或预计扩展的归档从首条起建立主题目录",
+      "status": "archived",
+      "taskId": "archive-topic-directories-20261204",
+      "outcome": "done",
+      "path": "change/tooling/three-layer-archive/tasks/archive-topic-directories-20261204.md",
+      "materials": [
+        "06-knowledge-update.md",
+        "07-spec-delta.md"
+      ]
+    }
+  ],
+  "currentVersion": "v0.1.0",
+  "status": "archived",
+  "description": "可独立查阅或预计扩展的归档从首条起建立主题目录",
+  "managedFiles": [
+    "06-knowledge-update.md",
+    "07-spec-delta.md"
+  ]
+}

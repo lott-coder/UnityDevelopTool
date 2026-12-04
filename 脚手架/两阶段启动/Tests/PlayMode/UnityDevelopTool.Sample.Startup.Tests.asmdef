@@ -1,0 +1,5 @@
+{
+    "name": "UnityDevelopTool.Sample.Startup.Tests",
+    "references": ["UnityDevelopTool.Sample.Startup"],
+    "optionalUnityReferences": ["TestAssemblies"]
+}

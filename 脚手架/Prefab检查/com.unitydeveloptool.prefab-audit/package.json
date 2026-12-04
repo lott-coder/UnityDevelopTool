@@ -1,0 +1,8 @@
+{
+  "name": "com.unitydeveloptool.prefab-audit",
+  "version": "1.1.0",
+  "displayName": "Unity Develop Tool - Prefab Audit",
+  "description": "Audit selected prefab assets and folders for missing scripts and explicitly required object references.",
+  "unity": "2021.3",
+  "keywords": ["editor", "prefab", "validation"]
+}

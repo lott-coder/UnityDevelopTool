@@ -1,0 +1,5 @@
+interface:
+  display_name: "Unity 项目工作流"
+  short_description: "按明确选择执行 Unity 需求梳理、设计、开发、验收与归档"
+policy:
+  allow_implicit_invocation: false

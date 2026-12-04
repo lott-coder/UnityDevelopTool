@@ -1,0 +1,9 @@
+{
+  "name": "UnityDevelopTool.McpStartup",
+  "references": ["MCPForUnity.Editor"],
+  "includePlatforms": ["Editor"],
+  "versionDefines": [
+    {"name": "com.coplaydev.unity-mcp", "expression": "10.3.0", "define": "UDT_MCP_STARTUP_SUPPORTED"}
+  ],
+  "defineConstraints": ["UDT_MCP_STARTUP_SUPPORTED"]
+}

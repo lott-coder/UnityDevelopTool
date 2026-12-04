@@ -1,0 +1,73 @@
+{
+  "module": "tooling",
+  "currentSubCategory": null,
+  "status": "idle",
+  "subCategories": {
+    "three-layer-archive": {
+      "currentVersion": "v0.1.0",
+      "status": "archived",
+      "path": "change/tooling/three-layer-archive",
+      "description": "可独立查阅或预计扩展的归档从首条起建立主题目录"
+    },
+    "archive-policy": {
+      "currentVersion": "v0.0.2",
+      "status": "archived",
+      "path": "change/tooling/archive-policy",
+      "description": "Unity 项目代码改动通过 Play 和其他必需验收后归档"
+    },
+    "compatibility": {
+      "currentVersion": "v0.0.1",
+      "status": "archived",
+      "path": "change/tooling/compatibility",
+      "description": "兼容原包旧档、结束设计草稿并升级 Caesar 工具"
+    },
+    "unity-tests": {
+      "currentVersion": "v1.1.0",
+      "status": "archived",
+      "path": "change/tooling/unity-tests",
+      "description": "并发测试自动增建 ParrelSync 副本并同步三个工程"
+    },
+    "unity-mcp-cli": {
+      "currentVersion": "v0.1.0",
+      "status": "archived",
+      "path": "change/tooling/unity-mcp-cli",
+      "description": "导入工程时安装 MCP 并自动连接 Editor"
+    },
+    "local-install": {
+      "currentVersion": "v0.3.0",
+      "status": "archived",
+      "path": "change/tooling/local-install",
+      "description": "核验测试副本依赖与归档回执，统一工程维护入口并生成升级指纹"
+    },
+    "quality-gates": {
+      "currentVersion": "v0.0.1",
+      "status": "archived",
+      "path": "change/tooling/quality-gates",
+      "description": "在现有 Unity 测试、规格校验与自检入口复核目标和证据"
+    },
+    "svn-commit": {
+      "currentVersion": "v0.0.1",
+      "status": "archived",
+      "path": "change/tooling/svn-commit",
+      "description": "安装项目使用 UTF-8 文件提交并核对 SVN 说明"
+    },
+    "scaffolds": {
+      "currentVersion": "v0.0.3",
+      "status": "archived",
+      "path": "change/tooling/scaffolds",
+      "description": "各 Unity 工程按源表和加载格式选择出表入口"
+    },
+    "project-baseline": {
+      "currentVersion": "v0.0.1",
+      "status": "archived",
+      "path": "change/tooling/project-baseline",
+      "description": "项目接入技能支持按业务系统补档与核验"
+    },
+    "team-adoption": {
+      "currentVersion": "v0.0.1",
+      "status": "archived",
+      "path": "change/tooling/team-adoption",
+      "description": "按团队现有入口盘点工程，并在引入新做法前确认收益和成本"
+    }
+  }
+}

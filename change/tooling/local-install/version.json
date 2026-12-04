@@ -1,0 +1,81 @@
+{
+  "subCategory": "local-install",
+  "parentModule": "tooling",
+  "versions": [
+    {
+      "version": "v0.0.1",
+      "date": "2026-12-03",
+      "type": "minor",
+      "description": "Unity 工程默认仅本机独立导入",
+      "status": "archived",
+      "taskId": "workstation-only-import-20261203",
+      "outcome": "done",
+      "path": "change/tooling/local-install/tasks/workstation-only-import-20261203.md",
+      "materials": [
+        "07-spec-delta.md"
+      ]
+    },
+    {
+      "version": "v0.1.0",
+      "date": "2026-12-03",
+      "type": "minor",
+      "description": "脚手架为目标工程安装 ParrelSync，默认在副本验收",
+      "status": "archived",
+      "taskId": "install-parrelsync-default-clone-20261203",
+      "outcome": "done",
+      "path": "change/tooling/local-install/tasks/install-parrelsync-default-clone-20261203.md",
+      "materials": [
+        "06-knowledge-update.md",
+        "07-spec-delta.md"
+      ]
+    },
+    {
+      "version": "v0.1.1",
+      "date": "2026-12-03",
+      "type": "patch",
+      "description": "导入工程时沿用 Caesar 的回复称呼",
+      "status": "archived",
+      "taskId": "caesar-reply-preference-20261203",
+      "outcome": "done",
+      "path": "change/tooling/local-install/tasks/caesar-reply-preference-20261203.md",
+      "materials": [
+        "07-spec-delta.md"
+      ]
+    },
+    {
+      "version": "v0.2.0",
+      "date": "2026-12-03",
+      "type": "minor",
+      "description": "目标 Unity 工程编译通过后三项本机插件才完成导入",
+      "status": "archived",
+      "taskId": "require-target-project-compilation-20261203",
+      "outcome": "done",
+      "path": "change/tooling/local-install/tasks/require-target-project-compilation-20261203.md",
+      "materials": [
+        "06-knowledge-update.md",
+        "07-spec-delta.md"
+      ]
+    },
+    {
+      "version": "v0.3.0",
+      "date": "2026-12-04",
+      "type": "minor",
+      "description": "核验测试副本依赖与归档回执，统一工程维护入口并生成升级指纹",
+      "status": "archived",
+      "taskId": "release-validation-20261204",
+      "outcome": "done",
+      "path": "change/tooling/local-install/tasks/release-validation-20261204.md",
+      "materials": [
+        "06-knowledge-update.md",
+        "07-spec-delta.md"
+      ]
+    }
+  ],
+  "currentVersion": "v0.3.0",
+  "status": "archived",
+  "description": "核验测试副本依赖与归档回执，统一工程维护入口并生成升级指纹",
+  "managedFiles": [
+    "06-knowledge-update.md",
+    "07-spec-delta.md"
+  ]
+}

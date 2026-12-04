@@ -1,0 +1,2 @@
+## UPSERT ParrelSync 副本就绪与并发验收
+创建使用插件 ClonesManager.CreateCloneFromCurrent()。MCP for Unity 10.3 以 Application.dataPath 的 UTF-8 SHA-1 前 16 个十六进制字符标识实例，运行器同时校验 Editor 的实际 Assets 路径。原工程 .unity-tools/parrelsync-create.lock 协调副本编号、扩容和领取，启动测试之前释放。每次运行单独持有副本 .unity-test.lock，并检查 Temp/UnityLockfile。Windows 的目录链接可能晚于创建方法返回，必须比较创建前后的有效目录集合，不能用之前已经存在的副本判断本次创建成功。验证真实并发可让两个用例分别原子发布本副本路径，在退出 Play 前各自断言已看到另一个不同的副本。

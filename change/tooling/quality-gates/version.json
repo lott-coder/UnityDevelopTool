@@ -1,0 +1,27 @@
+{
+  "subCategory": "quality-gates",
+  "parentModule": "tooling",
+  "versions": [
+    {
+      "version": "v0.0.1",
+      "date": "2026-12-04",
+      "type": "minor",
+      "description": "在现有 Unity 测试、规格校验与自检入口复核目标和证据",
+      "status": "archived",
+      "taskId": "quality-checks-without-extra-runs-20261204",
+      "outcome": "done",
+      "path": "change/tooling/quality-gates/tasks/quality-checks-without-extra-runs-20261204.md",
+      "materials": [
+        "06-knowledge-update.md",
+        "07-spec-delta.md"
+      ]
+    }
+  ],
+  "currentVersion": "v0.0.1",
+  "status": "archived",
+  "description": "在现有 Unity 测试、规格校验与自检入口复核目标和证据",
+  "managedFiles": [
+    "06-knowledge-update.md",
+    "07-spec-delta.md"
+  ]
+}

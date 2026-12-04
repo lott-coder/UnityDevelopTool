@@ -1,0 +1,246 @@
+{
+  "modules": {
+    "legacy": {
+      "currentSubCategory": null,
+      "status": "idle",
+      "subCategories": {
+        "imported": {
+          "currentVersion": "v0.0.3",
+          "status": "archived",
+          "path": "change/legacy/imported",
+          "description": "按原包五层目录迁移 Unity 专项 AI 工具、规则和系统设计"
+        }
+      }
+    },
+    "tooling": {
+      "currentSubCategory": null,
+      "status": "idle",
+      "subCategories": {
+        "three-layer-archive": {
+          "currentVersion": "v0.1.0",
+          "status": "archived",
+          "path": "change/tooling/three-layer-archive",
+          "description": "可独立查阅或预计扩展的归档从首条起建立主题目录"
+        },
+        "archive-policy": {
+          "currentVersion": "v0.0.2",
+          "status": "archived",
+          "path": "change/tooling/archive-policy",
+          "description": "Unity 项目代码改动通过 Play 和其他必需验收后归档"
+        },
+        "compatibility": {
+          "currentVersion": "v0.0.1",
+          "status": "archived",
+          "path": "change/tooling/compatibility",
+          "description": "兼容原包旧档、结束设计草稿并升级 Caesar 工具"
+        },
+        "unity-tests": {
+          "currentVersion": "v1.1.0",
+          "status": "archived",
+          "path": "change/tooling/unity-tests",
+          "description": "并发测试自动增建 ParrelSync 副本并同步三个工程"
+        },
+        "unity-mcp-cli": {
+          "currentVersion": "v0.1.0",
+          "status": "archived",
+          "path": "change/tooling/unity-mcp-cli",
+          "description": "导入工程时安装 MCP 并自动连接 Editor"
+        },
+        "local-install": {
+          "currentVersion": "v0.3.0",
+          "status": "archived",
+          "path": "change/tooling/local-install",
+          "description": "核验测试副本依赖与归档回执，统一工程维护入口并生成升级指纹"
+        },
+        "quality-gates": {
+          "currentVersion": "v0.0.1",
+          "status": "archived",
+          "path": "change/tooling/quality-gates",
+          "description": "在现有 Unity 测试、规格校验与自检入口复核目标和证据"
+        },
+        "svn-commit": {
+          "currentVersion": "v0.0.1",
+          "status": "archived",
+          "path": "change/tooling/svn-commit",
+          "description": "安装项目使用 UTF-8 文件提交并核对 SVN 说明"
+        },
+        "scaffolds": {
+          "currentVersion": "v0.0.3",
+          "status": "archived",
+          "path": "change/tooling/scaffolds",
+          "description": "各 Unity 工程按源表和加载格式选择出表入口"
+        },
+        "project-baseline": {
+          "currentVersion": "v0.0.1",
+          "status": "archived",
+          "path": "change/tooling/project-baseline",
+          "description": "项目接入技能支持按业务系统补档与核验"
+        },
+        "team-adoption": {
+          "currentVersion": "v0.0.1",
+          "status": "archived",
+          "path": "change/tooling/team-adoption",
+          "description": "按团队现有入口盘点工程，并在引入新做法前确认收益和成本"
+        }
+      }
+    }
+  },
+  "tasks": {
+    "2026-12-01-cases-and-archive-check": {
+      "id": "2026-12-01-cases-and-archive-check",
+      "input": "4ffd7680f8308fa0ebc91b56bc51c22874c39f14605eae2a6446ff798dda7e66",
+      "report": "35153d62b701ea862da30a7e31a5ccabfd7f60d66c0b3fb408ac3a09656c87dd",
+      "path": "change/legacy/imported/tasks/2026-12-01-cases-and-archive-check.md"
+    },
+    "unity-toolkit-conversion": {
+      "id": "unity-toolkit-conversion",
+      "input": "b91d567ffaa5b56f75388cef4a1fe664650d93042d915ef64a225bdff4b8c4cf",
+      "report": "cf560987119bebdf9c3980cc88c032395055a51068d2e27c8bb7b32eb907d473",
+      "path": "change/legacy/imported/tasks/unity-toolkit-conversion.md"
+    },
+    "unity-toolkit-nonvisual-migration": {
+      "id": "unity-toolkit-nonvisual-migration",
+      "input": "77e2eac3db8228585a3ac65e15657d3e3b802c23440423d0fef29f5bf6a20568",
+      "report": "2409fae17e8888020ebfd99e71efbaf2ca1407446ef66d591a7706e8133004e3",
+      "path": "change/legacy/imported/tasks/unity-toolkit-nonvisual-migration.md"
+    },
+    "three-layer-archive": {
+      "id": "three-layer-archive",
+      "input": "6cdeac327dbaba12302f5959783313384356829a421d147ba1d099b18a36e124",
+      "report": "303e8a024e0f7d2a352372ec1b8f1b621d3713cb8bee72e3a8f0aa4250c06154",
+      "path": "change/tooling/three-layer-archive/tasks/three-layer-archive.md"
+    },
+    "archive-code-changes-only-20261202": {
+      "id": "archive-code-changes-only-20261202",
+      "input": "4ffb6fa4089c5d687e5d8d52a7bd6dc2668b92454859883dbd1df173d2eda892",
+      "report": "5368e171e3425b5619356743caafc84b6b8c052c9e1e29bfac1b8d6722fce1f8",
+      "path": "change/tooling/archive-policy/tasks/archive-code-changes-only-20261202.md"
+    },
+    "legacy-compat-caesar-20261203": {
+      "id": "legacy-compat-caesar-20261203",
+      "input": "ec2f4c48c72f8278b713e4282824e6ab32b9b6d47b2c050b6e9e399e4e547d18",
+      "report": "420efe657ad0b32dca0afeb9e093abd1c3936daa7aad0c05440379823f3aff85",
+      "path": "change/tooling/compatibility/tasks/legacy-compat-caesar-20261203.md"
+    },
+    "parrelsync-play-tests-20261203": {
+      "id": "parrelsync-play-tests-20261203",
+      "input": "7e307684d83a68fee0be56e7ede06ba020b8d4f98e428d29c87e49605e8f3d43",
+      "report": "c7914958e1488e51cc1da4163321cc310268774bfd9b50da615194f2f5951c70",
+      "path": "change/tooling/unity-tests/tasks/parrelsync-play-tests-20261203.md"
+    },
+    "play-before-archive-20261203": {
+      "id": "play-before-archive-20261203",
+      "input": "e6e94cf18cbb64a4e2a9a877167d7fb97f7b1fd3bb37c220b0bcf5536d057259",
+      "report": "c6527e9af9c5b8e95e0071762f5f798d65265a7dda56d1042c70b8d4adf382c7",
+      "path": "change/tooling/archive-policy/tasks/play-before-archive-20261203.md"
+    },
+    "unity-mcp-cli-20261203": {
+      "id": "unity-mcp-cli-20261203",
+      "input": "f836b5482eeb227445eae46eadf78f6ed1e6a14bc71a2d5c852c9ad5dd827a64",
+      "report": "c5fddff69e4f8dd8dc9df19c4d39c75d4d496721d5d709c90e4f524429946e79",
+      "path": "change/tooling/unity-mcp-cli/tasks/unity-mcp-cli-20261203.md"
+    },
+    "workstation-only-import-20261203": {
+      "id": "workstation-only-import-20261203",
+      "input": "0a7fb2c3a777abc1e71feaa58fb6e760c087358f5b74af60ab942c2456403fb4",
+      "report": "1d8548d9cf0a4068f486220d06154894d3e49b83b816d467330807433441707e",
+      "path": "change/tooling/local-install/tasks/workstation-only-import-20261203.md"
+    },
+    "parrelsync-default-20261203": {
+      "id": "parrelsync-default-20261203",
+      "input": "f2ecda0507fd77ca34f6d45eeab9ea74c75c5afad313b56ecf65652bc01d32f9",
+      "report": "21dd668acaeb4e71e5348f78a539bd774edb57864fdf46e4ad555e8299ec3d0d",
+      "path": "change/tooling/unity-tests/tasks/parrelsync-default-20261203.md"
+    },
+    "auto-install-editor-mcp-20261203": {
+      "id": "auto-install-editor-mcp-20261203",
+      "input": "c0a97a0cb6f9e05f6cf35b0684c9cf6e3e44daecadc06918fe414cce24d01a2e",
+      "report": "6088d7fc56daab2dcb9704bad9533b46620a7b7a6127e6023735739a854c0495",
+      "path": "change/tooling/unity-mcp-cli/tasks/auto-install-editor-mcp-20261203.md"
+    },
+    "native-parrelsync-test-targets-20261203": {
+      "id": "native-parrelsync-test-targets-20261203",
+      "input": "7b1fcc17e86d2bc94c84886fe398d72577b33e73be8854e45184a4bffa51575f",
+      "report": "1162e725a077b38a02a6de8408e23dd63716f82a2f998f013022c0cc4177c05a",
+      "path": "change/tooling/unity-tests/tasks/native-parrelsync-test-targets-20261203.md"
+    },
+    "install-parrelsync-default-clone-20261203": {
+      "id": "install-parrelsync-default-clone-20261203",
+      "input": "2bda16e8754e4566917d574d33769e894f4afd906b7b04f381d002a3e9de0e28",
+      "report": "086a1ed4ba655b810d07a8b947f2a5131be6c26abb47930000a7fdfe89e49942",
+      "path": "change/tooling/local-install/tasks/install-parrelsync-default-clone-20261203.md"
+    },
+    "grow-parrelsync-for-parallel-tests-20261203": {
+      "id": "grow-parrelsync-for-parallel-tests-20261203",
+      "input": "7fef35f46f5e3bf54f8ee5604136247c84620536cc448045d7909df6a31378c6",
+      "report": "b5496d1581b61461fabdbe76a1955f91e6de5a37ee719686c9d97996e80e60ae",
+      "path": "change/tooling/unity-tests/tasks/grow-parrelsync-for-parallel-tests-20261203.md"
+    },
+    "caesar-reply-preference-20261203": {
+      "id": "caesar-reply-preference-20261203",
+      "input": "392b329a9111e4c8863d891913bca097f3a7957d51f95efd6f81e809fe9d16e7",
+      "report": "092efb5dcf4185829b0dd2f4f27505424edf1672cf4679ea1fa75c38e3c566c1",
+      "path": "change/tooling/local-install/tasks/caesar-reply-preference-20261203.md"
+    },
+    "require-target-project-compilation-20261203": {
+      "id": "require-target-project-compilation-20261203",
+      "input": "33c4d38ec163915b05be31ff572b1ca6dde0fee79a84663550973464be8923f6",
+      "report": "3f04da155a99c1ef558479e968604661483e8c5e362f31a070910248d21935cc",
+      "path": "change/tooling/local-install/tasks/require-target-project-compilation-20261203.md"
+    },
+    "quality-checks-without-extra-runs-20261204": {
+      "id": "quality-checks-without-extra-runs-20261204",
+      "input": "46449cc5aa73ec4339b408dffbca7933c3af8b15a453753e0d31a8a3cf01a12e",
+      "report": "46c73144ec94f1011214e6f8ab4fa4a20b63e42539e7bdcaacee7a9235e61484",
+      "path": "change/tooling/quality-gates/tasks/quality-checks-without-extra-runs-20261204.md"
+    },
+    "svn-log-utf8-20261204": {
+      "id": "svn-log-utf8-20261204",
+      "input": "0da79b7c7eca8415dc855db9551b42505d9fa5fb11cdfbb4e01c7b2d3b2b1af5",
+      "report": "e3aaea2536066005737572f8ea3a2a4d22d4b313b9e9110f7bf2f88c90f173b0",
+      "path": "change/tooling/svn-commit/tasks/svn-log-utf8-20261204.md"
+    },
+    "scaffold-adoption-20261204": {
+      "id": "scaffold-adoption-20261204",
+      "input": "d831bd3b8f174e84e3093f95c2164be137aaaf25ba3b328798c717e64b04e03c",
+      "report": "fc8faf4c6e98122dfcd8f7eeb1843d1c2353a1b874801aa08eb244209dbafd63",
+      "path": "change/tooling/scaffolds/tasks/scaffold-adoption-20261204.md"
+    },
+    "archive-topic-directories-20261204": {
+      "id": "archive-topic-directories-20261204",
+      "input": "b802f4b94637ff7ee2ca4d3709336cccd6209bd3f9c6fecae002ff0748d0b51d",
+      "report": "c91db18f9c756629cbd2e48e8042124da24684f2506e9d0ecdb04d7abca952e3",
+      "path": "change/tooling/three-layer-archive/tasks/archive-topic-directories-20261204.md"
+    },
+    "caesar-table-authoring-guides-20261204": {
+      "id": "caesar-table-authoring-guides-20261204",
+      "input": "44799e7adc7db1bc37a182655b7538bce416d41958f615afd024236e881dbcd3",
+      "report": "fd2a268d0a664a6dacd8fd58a6a1532e7e0c210a48447a4b7596afd4c10dc8aa",
+      "path": "change/tooling/scaffolds/tasks/caesar-table-authoring-guides-20261204.md"
+    },
+    "unity-project-baseline-guide-20261204": {
+      "id": "unity-project-baseline-guide-20261204",
+      "input": "f75bb90e633686548fbf375d0ed08703845946cfe5352355f305824ada6d147d",
+      "report": "9ccb95afce77f6af9e77627cde9a407ac81735b5939063544578be89d5ffbb8b",
+      "path": "change/tooling/project-baseline/tasks/unity-project-baseline-guide-20261204.md"
+    },
+    "project-specific-luban-20261204": {
+      "id": "project-specific-luban-20261204",
+      "input": "66cd40b856ddeb526b00dc239223e70ec3b31d476c6ba1c6071ff60072452fb4",
+      "report": "e9cb00a4a93a7cb237a98c528a3966f29e9404d17a0693d06d78008ac077f3ad",
+      "path": "change/tooling/scaffolds/tasks/project-specific-luban-20261204.md"
+    },
+    "team-method-adoption-20261204": {
+      "id": "team-method-adoption-20261204",
+      "input": "7a41a587dab0dd7dd0166025cc7c67c64ade9429eb894f3db2be1b9fe635c4c7",
+      "report": "dbd05d56c95d78559f4bca41f3f64797caa4b191349119acf623fac4c6ae8c28",
+      "path": "change/tooling/team-adoption/tasks/team-method-adoption-20261204.md"
+    },
+    "release-validation-20261204": {
+      "id": "release-validation-20261204",
+      "input": "b8ab3b3b284d394b68f519b1774d25faeb23fd7f839cb1e056a13b65f15e5728",
+      "report": "7c4206a380efa864a350c378ef610bfd9ee3c4544fce662bf488b082c6a0714b",
+      "path": "change/tooling/local-install/tasks/release-validation-20261204.md"
+    }
+  }
+}

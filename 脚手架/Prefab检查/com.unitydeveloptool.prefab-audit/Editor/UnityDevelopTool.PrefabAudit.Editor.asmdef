@@ -1,0 +1,6 @@
+{
+  "name": "UnityDevelopTool.PrefabAudit.Editor",
+  "rootNamespace": "UnityDevelopTool.PrefabAudit.Editor",
+  "references": ["UnityDevelopTool.PrefabAudit"],
+  "includePlatforms": ["Editor"]
+}

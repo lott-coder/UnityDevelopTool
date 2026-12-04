@@ -1,0 +1,6 @@
+{
+    "name": "UnityDevelopTool.Sample.Progress.Tests",
+    "references": ["UnityDevelopTool.Sample.Progress"],
+    "includePlatforms": ["Editor"],
+    "optionalUnityReferences": ["TestAssemblies"]
+}

@@ -1,0 +1,27 @@
+{
+  "subCategory": "svn-commit",
+  "parentModule": "tooling",
+  "versions": [
+    {
+      "version": "v0.0.1",
+      "date": "2026-12-04",
+      "type": "minor",
+      "description": "安装项目使用 UTF-8 文件提交并核对 SVN 说明",
+      "status": "archived",
+      "taskId": "svn-log-utf8-20261204",
+      "outcome": "done",
+      "path": "change/tooling/svn-commit/tasks/svn-log-utf8-20261204.md",
+      "materials": [
+        "06-knowledge-update.md",
+        "07-spec-delta.md"
+      ]
+    }
+  ],
+  "currentVersion": "v0.0.1",
+  "status": "archived",
+  "description": "安装项目使用 UTF-8 文件提交并核对 SVN 说明",
+  "managedFiles": [
+    "06-knowledge-update.md",
+    "07-spec-delta.md"
+  ]
+}

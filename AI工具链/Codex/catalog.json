@@ -1,0 +1,27 @@
+{
+  "sourceRevision": "db645591a92e54e995efaa6b2965e927feaf7c53",
+  "agents": {
+    "prd-reader": "unity-prd-reader",
+    "plan-reviewer": "unity-plan-reviewer",
+    "code-reviewer": "unity-code-reviewer",
+    "roblox-experience-designer": "unity-gameplay-designer",
+    "roblox-systems-scripter": "unity-systems-engineer"
+  },
+  "skills": {
+    "brainstorm-design": "unity-gameplay-discovery",
+    "brainstorm-develop": "unity-technical-design",
+    "knowledge-get": "unity-knowledge-get",
+    "knowledge-set": "unity-knowledge-set",
+    "perf-benchmark": "unity-perf-benchmark",
+    "project-setup": "unity-project-setup",
+    "systematic-debugging": "unity-systematic-debugging",
+    "verification-before-completion": "unity-verify-completion",
+    "workflow": "unity-workflow"
+  },
+  "commands": {
+    "brainstorm-design": "unity-gameplay-discovery",
+    "brainstorm-develop": "unity-technical-design",
+    "setup": "unity-project-setup",
+    "workflow": "unity-workflow"
+  }
+}

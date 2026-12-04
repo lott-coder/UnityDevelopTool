@@ -1,0 +1,5 @@
+# 项目内 Unity 开发工具
+
+本目录保存当前工程的本机工具和 change、spec、knowledge 三层归档。工程根的 AGENTS.override.md 引用团队 AGENTS.md。独立复装或自检使用 UnityDevelopTool~/Install-Codex.py。可以用 [开发规范](开发规范/README.md)、[设计文档](设计文档/README.md)、[系统设计](系统设计/README.md) 或[脚手架](脚手架/README.md)。角色在工程根 .codex/agents，技能在 .agents/skills。完整工作流仅显式启用。
+
+在项目根运行 `.\.unity-tools\UnityTools.ps1 doctor` 自检，或使用同一启动器的 `install` 复装。两者默认选择启动器所属工程，接受 `--project` 显式选择。其他子命令 archive、workflow、unity-test、perf、editor-lease 提供各自的 --help。Python 入口分别是本目录的 task.py、技能里的 workflow.py、脚手架中的 run_unity_tests.py 和 perf.py，以及本目录的 editor_lease.py。[归档格式](archive-format.md)用于 change/spec/knowledge，普通任务与显式 workflow 改动项目程序代码后，默认进行 Play 验证，全部必需验收项通过后归档一次；[协作租约](editor-lease.md)用于多个会话共享同一个 Editor。

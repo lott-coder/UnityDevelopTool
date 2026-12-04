@@ -1,0 +1,38 @@
+{
+  "subCategory": "archive-policy",
+  "parentModule": "tooling",
+  "versions": [
+    {
+      "version": "v0.0.1",
+      "date": "2026-12-02",
+      "type": "patch",
+      "description": "按项目程序代码改动统一归档规则并支持旧安装升级",
+      "status": "archived",
+      "taskId": "archive-code-changes-only-20261202",
+      "outcome": "done",
+      "path": "change/tooling/archive-policy/tasks/archive-code-changes-only-20261202.md",
+      "materials": [
+        "07-spec-delta.md"
+      ]
+    },
+    {
+      "version": "v0.0.2",
+      "date": "2026-12-03",
+      "type": "patch",
+      "description": "Unity 项目代码改动通过 Play 和其他必需验收后归档",
+      "status": "archived",
+      "taskId": "play-before-archive-20261203",
+      "outcome": "done",
+      "path": "change/tooling/archive-policy/tasks/play-before-archive-20261203.md",
+      "materials": [
+        "07-spec-delta.md"
+      ]
+    }
+  ],
+  "currentVersion": "v0.0.2",
+  "status": "archived",
+  "description": "Unity 项目代码改动通过 Play 和其他必需验收后归档",
+  "managedFiles": [
+    "07-spec-delta.md"
+  ]
+}

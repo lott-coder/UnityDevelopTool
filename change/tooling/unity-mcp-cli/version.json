@@ -1,0 +1,38 @@
+{
+  "subCategory": "unity-mcp-cli",
+  "parentModule": "tooling",
+  "versions": [
+    {
+      "version": "v0.0.1",
+      "date": "2026-12-03",
+      "type": "minor",
+      "description": "脚手架提供 Unity MCP 和 CLI 本机配置",
+      "status": "archived",
+      "taskId": "unity-mcp-cli-20261203",
+      "outcome": "done",
+      "path": "change/tooling/unity-mcp-cli/tasks/unity-mcp-cli-20261203.md",
+      "materials": [
+        "07-spec-delta.md"
+      ]
+    },
+    {
+      "version": "v0.1.0",
+      "date": "2026-12-03",
+      "type": "minor",
+      "description": "导入工程时安装 MCP 并自动连接 Editor",
+      "status": "archived",
+      "taskId": "auto-install-editor-mcp-20261203",
+      "outcome": "done",
+      "path": "change/tooling/unity-mcp-cli/tasks/auto-install-editor-mcp-20261203.md",
+      "materials": [
+        "07-spec-delta.md"
+      ]
+    }
+  ],
+  "currentVersion": "v0.1.0",
+  "status": "archived",
+  "description": "导入工程时安装 MCP 并自动连接 Editor",
+  "managedFiles": [
+    "07-spec-delta.md"
+  ]
+}

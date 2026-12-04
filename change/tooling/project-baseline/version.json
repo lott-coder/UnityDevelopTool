@@ -1,0 +1,27 @@
+{
+  "subCategory": "project-baseline",
+  "parentModule": "tooling",
+  "versions": [
+    {
+      "version": "v0.0.1",
+      "date": "2026-12-04",
+      "type": "minor",
+      "description": "项目接入技能支持按业务系统补档与核验",
+      "status": "archived",
+      "taskId": "unity-project-baseline-guide-20261204",
+      "outcome": "done",
+      "path": "change/tooling/project-baseline/tasks/unity-project-baseline-guide-20261204.md",
+      "materials": [
+        "06-knowledge-update.md",
+        "07-spec-delta.md"
+      ]
+    }
+  ],
+  "currentVersion": "v0.0.1",
+  "status": "archived",
+  "description": "项目接入技能支持按业务系统补档与核验",
+  "managedFiles": [
+    "06-knowledge-update.md",
+    "07-spec-delta.md"
+  ]
+}

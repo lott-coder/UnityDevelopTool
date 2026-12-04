@@ -1,0 +1,67 @@
+{
+  "subCategory": "unity-tests",
+  "parentModule": "tooling",
+  "versions": [
+    {
+      "version": "v0.0.1",
+      "date": "2026-12-03",
+      "type": "minor",
+      "description": "多个测试会话自动领取 ParrelSync 副本",
+      "status": "archived",
+      "taskId": "parrelsync-play-tests-20261203",
+      "outcome": "done",
+      "path": "change/tooling/unity-tests/tasks/parrelsync-play-tests-20261203.md",
+      "materials": [
+        "07-spec-delta.md"
+      ]
+    },
+    {
+      "version": "v0.1.0",
+      "date": "2026-12-03",
+      "type": "minor",
+      "description": "自动测试默认使用 ParrelSync 副本，主 Editor 留给手测",
+      "status": "archived",
+      "taskId": "parrelsync-default-20261203",
+      "outcome": "done",
+      "path": "change/tooling/unity-tests/tasks/parrelsync-default-20261203.md",
+      "materials": [
+        "07-spec-delta.md"
+      ]
+    },
+    {
+      "version": "v1.0.0",
+      "date": "2026-12-03",
+      "type": "major",
+      "description": "Unity 验收限定为主 Editor Play 和原生 ParrelSync 副本",
+      "status": "archived",
+      "taskId": "native-parrelsync-test-targets-20261203",
+      "outcome": "done",
+      "path": "change/tooling/unity-tests/tasks/native-parrelsync-test-targets-20261203.md",
+      "materials": [
+        "06-knowledge-update.md",
+        "07-spec-delta.md"
+      ]
+    },
+    {
+      "version": "v1.1.0",
+      "date": "2026-12-03",
+      "type": "minor",
+      "description": "并发测试自动增建 ParrelSync 副本并同步三个工程",
+      "status": "archived",
+      "taskId": "grow-parrelsync-for-parallel-tests-20261203",
+      "outcome": "done",
+      "path": "change/tooling/unity-tests/tasks/grow-parrelsync-for-parallel-tests-20261203.md",
+      "materials": [
+        "06-knowledge-update.md",
+        "07-spec-delta.md"
+      ]
+    }
+  ],
+  "currentVersion": "v1.1.0",
+  "status": "archived",
+  "description": "并发测试自动增建 ParrelSync 副本并同步三个工程",
+  "managedFiles": [
+    "06-knowledge-update.md",
+    "07-spec-delta.md"
+  ]
+}

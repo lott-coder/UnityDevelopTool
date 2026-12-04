@@ -1,0 +1,43 @@
+{
+  "subCategory": "imported",
+  "parentModule": "legacy",
+  "versions": [
+    {
+      "version": "v0.0.1",
+      "date": "2026-12-01",
+      "type": "patch",
+      "description": "核对案例可用范围与三层归档规则",
+      "status": "archived",
+      "taskId": "2026-12-01-cases-and-archive-check",
+      "outcome": "done",
+      "path": "change/legacy/imported/tasks/2026-12-01-cases-and-archive-check.md",
+      "materials": []
+    },
+    {
+      "version": "v0.0.2",
+      "date": "2026-12-01",
+      "type": "patch",
+      "description": "将 robloxdeveloptool 转为 Unity 开发工具并接入 Codex",
+      "status": "archived",
+      "taskId": "unity-toolkit-conversion",
+      "outcome": "done",
+      "path": "change/legacy/imported/tasks/unity-toolkit-conversion.md",
+      "materials": []
+    },
+    {
+      "version": "v0.0.3",
+      "date": "2026-12-01",
+      "type": "patch",
+      "description": "按原包五层目录迁移 Unity 专项 AI 工具、规则和系统设计",
+      "status": "archived",
+      "taskId": "unity-toolkit-nonvisual-migration",
+      "outcome": "done",
+      "path": "change/legacy/imported/tasks/unity-toolkit-nonvisual-migration.md",
+      "materials": []
+    }
+  ],
+  "currentVersion": "v0.0.3",
+  "status": "archived",
+  "description": "按原包五层目录迁移 Unity 专项 AI 工具、规则和系统设计",
+  "managedFiles": []
+}

@@ -1,0 +1,9 @@
+{
+  "module": "tool",
+  "subCategory": "box-per-part-collision",
+  "version": "v0.6.0",
+  "status": "archived",
+  "description": "鸭×工具模拟碰撞逐部件精准化：鸭子可落进 Box 内部空腔（容器语义）+ toolCarry 偏移跟随（箱移鸭随含拾取瞬移/旋转）",
+  "date": "2026-09-01",
+  "prior": "v0.5.0 (box-carry-drop-feel)"
+}

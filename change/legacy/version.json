@@ -1,0 +1,13 @@
+{
+  "module": "legacy",
+  "currentSubCategory": null,
+  "status": "idle",
+  "subCategories": {
+    "imported": {
+      "currentVersion": "v0.0.3",
+      "status": "archived",
+      "path": "change/legacy/imported",
+      "description": "按原包五层目录迁移 Unity 专项 AI 工具、规则和系统设计"
+    }
+  }
+}

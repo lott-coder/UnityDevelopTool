@@ -1,0 +1,263 @@
+{
+  "files": {
+    ".agents/skills/unity-knowledge-get/SKILL.md": [
+      "1a3d34c744e31d448bb8fd0f570833bae5b097c7738a13e38a36ce59f2167de5",
+      "4792857051c22b92ffae0a54af7865ec0819a3c43dd8bc8315e91c22cdf39038",
+      "947006313c81a5611ca02450f7fd6fae5ed7427d4c288728970c33b3d2920a17",
+      "cfd824d288d7b9c29f8306021d866a346e000acae4885a05e3cc2928d315fc23"
+    ],
+    ".agents/skills/unity-knowledge-get/scripts/find_notes.py": [
+      "77045862c409642314e47e6727bc495b0e04c3a401c7b264485fb9a27c5816f6",
+      "b6732f804c4837dbc8f123845a636572211a0fbd810bc64e98252dea6061b234",
+      "bf2d727926ad41dc1f09eea0b51824f46d066d6e976ba1836eaa1cef2ebb3382",
+      "c74851e2bd71971b2994abd446b85fa54eae80e5d77d2b7779be5ea933741a7a"
+    ],
+    ".agents/skills/unity-knowledge-set/SKILL.md": [
+      "4c8f2174edf856250dbc539c7bf43c40120c89b11fac477b9cb6378f8b17ee6e",
+      "da6492722a2c1444ed2b99effe72cf879c89578aefe2d0b1e38088aff2accb83",
+      "f2ef838ff206ac65aa3f5853274a938da17f9bcaf95b3d7867ea68c4dc833a1f"
+    ],
+    ".agents/skills/unity-perf-benchmark/SKILL.md": [
+      "6551c122e372c24013bf3c18b769a2fa839a4360c1d8c82589bbbfe93a3770e9"
+    ],
+    ".agents/skills/unity-project-setup/SKILL.md": [
+      "19638589caa411e141b5f942cc5b2df9f0b39a01c614424d694e3c6ce01115c0",
+      "c96ef60672a9ca2093761c4a39bb2c2284a5f959bde710da0e4197fdd6f319f8"
+    ],
+    ".agents/skills/unity-project-setup/scripts/inspect_project.py": [
+      "cc5b04b722fa04403689d8cf44ab87e1324924de6fec38d988a564425b0fd176"
+    ],
+    ".agents/skills/unity-verify-completion/SKILL.md": [
+      "1fa27c8716194864a987d016f4d27ca4d48c44e97574af0cc71ff13177e4a7d7",
+      "4a90986fdebaf373ac11e6529e48b8b606db240e99a5c2b0aafe8da6fbd6f36d",
+      "50c0596efbd447229d7732d8797256613d16682980ac29977526e491058b7d89",
+      "5cfcbee74955cdb1eb9e5035d8961777d696bf7e6478c6c813bada210112a5c8",
+      "9bd0fa87017cc8e52eb2fdd9d716dc86f2310b657024e7fdee205300d3e41dcc",
+      "b4110ea0a28bc354db46ec71a06310db0cd960ed36b582ffa020d09f8809854f",
+      "cb45be306018dbcfbfd41fd90936ef2259903cb1689e3f9db0d764a5197c49b0",
+      "cdf7816a2c903bd25b556ddeae45b9ef7de5d74459aae32aa98c9d5cbed2daa0"
+    ],
+    ".agents/skills/unity-workflow/SKILL.md": [
+      "4591045d379c5d2c8ddcb15bc58189cc23aa6fcc8c3bc4e46d6815d7e5790f4a",
+      "55cf5bbbce210bf7e978025111e4aedecec388d6a77275a7732aad9be4cdd8d3",
+      "bb9fe45a26049f3e84b3c2ebd8e0314e4548c52c84ec57f364e21207294edfeb"
+    ],
+    ".agents/skills/unity-workflow/references/specs.md": [
+      "6182aa6d697b040a2edf0c7bc16fe484019366f8f8932c74b2c788b04c7abb6f",
+      "b165eac8ef9aed21a1a7260935697232789618a7bd5af41c9d983ff53df9a47f"
+    ],
+    ".agents/skills/unity-workflow/references/stages.md": [
+      "143860bb1b50263c36bda90ec8a2ec2212a7d74a782cee3dcf395f542fab0ede",
+      "47418bbf3b9d3c536ab1cc649203ff9482138f9915e5e46ff67c39726903d3e8"
+    ],
+    ".agents/skills/unity-workflow/scripts/workflow.py": [
+      "28b5be105c433f573502def264a950f7ac2b5c29f694420b4b0e8e7ce27f4592",
+      "8b7296b6ca0bd24f2754b3e99603989395562ba6418bc52d27ee4799f2b80916"
+    ],
+    ".codex/agents/unity-code-reviewer.toml": [
+      "3d71634083a794616b45ec94a50c056266787e879d6c7d0629936609b68d62db",
+      "b9b88b5b4a5934ec1a7a8c0e32faa4200150b08fc8ce7a8e2223f5451eddbd72"
+    ],
+    ".codex/agents/unity-gameplay-designer.toml": [
+      "f953ed715eb5af5b5840b153b71392758330796ac740fb112740f91b0bf1cf1a"
+    ],
+    ".codex/agents/unity-plan-reviewer.toml": [
+      "5a19285b0593cfd2d4c01c29c4b567d157d6eb7a0baea7729b982592e0671cc9",
+      "66c9df1d8bfc6bf35c9740c598f3439b5aa44aa42e7f41cd2cf4073a0e08a809"
+    ],
+    ".codex/agents/unity-prd-reader.toml": [
+      "09fd5400514671aa73fa3257d76f39a9da5cfbce67833186d670299060b93fbc"
+    ],
+    ".codex/agents/unity-systems-engineer.toml": [
+      "1e17aac0b9ced0b2461fb89887abdc188816619335f3e6f9bc8c1a097974f1d5"
+    ],
+    ".unity-tools/README.md": [
+      "3d06b92f8949715f3ee0a92ae2c7a7ff4f317481066d11c7e3d57c029e7b9669",
+      "50ceba3a44d129f595720c74264a58cb179bf90feb98d51189765c0ec6e29020",
+      "a501bb898357b1c5e4db2049a1b18a4650d6a16f1ae77276d8467c11b24e3e59",
+      "a522450b0ee4799f37036c0f4301642ae1de62c0a85d9c33cab849f8c87323a6",
+      "bb541b180b467b3c276b188d524e2e07d9ded894ef94588d45dd716481afacfd"
+    ],
+    ".unity-tools/UnityTools.ps1": [
+      "12bbc1fb16d1ac1597a209b7754582ec0d23bf67963497dfe79961fb70c3e377",
+      "5354cdce1a736e8f02d1843df3fa464cd76003e9264b7b382fb8a3693069df3f"
+    ],
+    ".unity-tools/archive-format.md": [
+      "100bfefd9121cb14c366d5e39fb6fe97a8002bf00aa952435562c5d2b6a78aad",
+      "26b5f1d971c1ea7af82d7ad10c62dcd589ecdbef0678b3211ff58e5e0aeaf280",
+      "4b716c846648211b0ae9339c059f8828bbddddabd74baac78ac61de02014229e",
+      "54af700fb9d0c164e7b6c7f227d5268820a60e327151e5ce2eae9dd9e42e5b07",
+      "5d012965df4386ff265dd382e52593ff4d885a92e6110f320d5b54cb46ad6893",
+      "86178b4aeb3d2ba567da9ab05679c2eca2cb7072b75b3ccc0f3871cb5dfdef41",
+      "95abc42d9b8307ef31396b88407f90c94a7ecadaf9285b7795521eddebdfecc5",
+      "d5ba896e699487e89c81d6043832356414610ec436e1722c86f8f6d28c47381d"
+    ],
+    ".unity-tools/archive_layers.py": [
+      "42c01e1b3cab0023c7baccaada6996fb1914e0d57cffde55659ca31a1c03dfec",
+      "6d7833ad9909c584258b4d1c392c76e037d7c5f5d30ffb2c3a40b4d90162e7ec",
+      "83d1ca9872872a791bb63d5c16c437e2d3efed545e74ba8dc8032ff38910512b",
+      "8df5d092bcc550b7385558917dfde763d3023659b72e2998b86da259482793c1"
+    ],
+    ".unity-tools/archive_markdown.py": [
+      "293ecca9ea44d9589b2d442a2180fc2ac99d5946b12770a82f4834a0dc11a189",
+      "87374a68af9bf377b6efb420f9efe9d43561268b3d832f84d183fff93f8b4a48",
+      "de3dd03c88dbde051b3730c48f2c0790a446f84a025cb2b457af67b25053d873"
+    ],
+    ".unity-tools/archive_store.py": [
+      "1e6a8c87ca929d6bc164795690b9947e72dbd6dd4d04ea8ca61bc10e6b7d31ca",
+      "d5808e57d5fb98188c1209c55cc6ebe42b22d7cd440293028bf859507bf2615a"
+    ],
+    ".unity-tools/task.py": [
+      "5e9f7329118a891e477f79b17272bb027d99b3f675b5663202bb65890b620d3c",
+      "9a0e961e39ac5f9a748c81138424fd9aee8535ea6faaac8267ccdfef750e9217",
+      "c4b4e857660f6ab22394d2c39f1cab701bc2254da9ef3582e830699436c52f09",
+      "cc867da499b557870a2113ff7ffe9353fbfe9e7511a2b017eadfa61a4a0a70c6",
+      "cd8c0836f5c8eef8b0d26b8cc3fe4599096c47c2dabb31940fe7dd7489fee3c9",
+      "fb0701e49bd8d8c0a4748f125b0748452f4911041419be5d5296d8a08012d1bf"
+    ],
+    ".unity-tools/开发规范/00-tools.md": [
+      "c8663a56a61cbdc1fa455290911a3acf12eb5c2aafe3ebd607304813e4149f99"
+    ],
+    ".unity-tools/开发规范/README.md": [
+      "d419c1ed7a08ad1f9221f05d3cd39c300c05636e7eb010888c078d64a060c22d"
+    ],
+    ".unity-tools/开发规范/build.md": [
+      "b9c962359b4a4dc91cc2906f5606ea29ab2083510d3db050efbba16bcb179343",
+      "ce2f4e687e3ec53be991fd9a400e417ab919d4914324b9225708ee937742fed0",
+      "f2a5505ed1d9209a5b5d6e147c2d2548b6ee0e433c17b1b856176be72933168c"
+    ],
+    ".unity-tools/开发规范/skill-agent-usage.md": [
+      "301bde6f2692afb033dfe18687323c8b4e6375c8a9cf80b42aaa447b9ccecbe4"
+    ],
+    ".unity-tools/开发规范/unity-模块模板顺序.md": [
+      "778b7705a05fa2b9e5d340977944d595808a41476bdfede45d9519bb9abf5894"
+    ],
+    ".unity-tools/开发规范/workflow-execution.md": [
+      "01573cfaca96a286d1c171a7d9980489b3bfd6660844523283f6ad2a88c769ec",
+      "15490569b112bf0ba625ae083e014f3cbd84d4e23c314f1af55a360dd514e8b8",
+      "af228fd6c14ea176a6a04133d5b78657be7bceea9803aa0806d0ec0b101f2144"
+    ],
+    ".unity-tools/系统设计/16-配置表桥接.md": [
+      "e23dd5ed48a029d4f183d7d5e1a8e627e20d4f558df35eeed2c0bbe616bbd726",
+      "e30a74cd13653f907b2ad3252b721868cbb5c91c72a29c610fb3f9c917afc0c3"
+    ],
+    ".unity-tools/系统设计/19-GM与Play验证.md": [
+      "05ab81a8dea974c6a83ccff07ebb11541f6aa4524dabeb64bf14a4420160de73"
+    ],
+    ".unity-tools/脚手架/ExcelToUnity/README.md": [
+      "1d1de1d12429e90bc8e23ae9e2d34bb2b6f30500112fc2b167ad476e658cccd2",
+      "62f8b346d7c0c38738abd59c73a639eafac5c711f77cf28a9758585f38088ae9",
+      "c8dbbcb0c7e1b9c9a645444cf203afdd6e9caacc969f2e0486c2bd5b65211135",
+      "d1b6915d579b9cb807aabbe182e0514c088f813f3a425751a8a957bfa70edec1"
+    ],
+    ".unity-tools/脚手架/ExcelToUnity/convert_table.py": [
+      "5ae4e2988ce52c4b8eb9510196b05beb2f0b54c0090c4732eee0955da83a3c37"
+    ],
+    ".unity-tools/脚手架/Prefab检查/com.unitydeveloptool.prefab-audit/Editor/PrefabAuditMenu.cs": [
+      "16c6223c15c34b7c325e742fa549572d4e0b5f749874ae1d45f62f9b0c39a3f4"
+    ],
+    ".unity-tools/脚手架/Prefab检查/com.unitydeveloptool.prefab-audit/README.md": [
+      "ed77390aff66cb1680ff576c194dd8b9fa65faa0a0ff9478e67212ddceab2c6c"
+    ],
+    ".unity-tools/脚手架/Prefab检查/com.unitydeveloptool.prefab-audit/package.json": [
+      "073a9eb8fee35b16ec68620a90ba5382b4b053337752daf9d280a63fb3e16205"
+    ],
+    ".unity-tools/脚手架/README.md": [
+      "0a75aed0bff1fa4ecec0b6fc304e03bd31f65a3e8869a7d9f5e181f11f738f3f",
+      "25d3a463afa324ee3a521696d419ea58f4edcbdd97a9a17de8feb3f847b13e90",
+      "528643eb29b8183fc03c566b5c6d344eabddfae0d0d97c883b2b4d54cf8c059a",
+      "6d0bdff3273bed415d2baa14f6dc02f155d1a438bb01914da86d4ab3cbf6d248",
+      "ab5d82da08247796253831f4f16c1325de9e9c76972a2dc46f94e9227ad18646",
+      "aecac66b12fc7fe1371461e05e7546f22d609bbaa50fa2cd02ee8b76dca902a7",
+      "b504128933d9586af70761e3c0759ac546fa482fd3fd18e661bd64f0ea922b40",
+      "be60bac955f25542442fd0bc30e55b84d0377fefe4e56bc2725bb266c63047e0",
+      "beb2f7a50d8f6e972b2ade957e7fc1dcfcbaa3af78f3c5a6726bae7cd69d58c8",
+      "e6c7ba0bc040b8fcab15c98bbfb66414dcf2b541164a359747508b2829446bd6",
+      "ec460e4bc0ea6877c81a92e6b1601d0d8d3572727d65f0f18480f7e112e7f9b5",
+      "eff9f1b3bccf6587caa671213e2a7d80278e79784921960f501445ef0ba68f8b"
+    ],
+    ".unity-tools/脚手架/UnityMCP/README.md": [
+      "b8ffdb51159a2dc2cbef7d1c7620712d53c6b9d276ea0c4394dd7035a40ee58e",
+      "ddd60e39600c8698bc07e504435dcc6a5f199f68754a3837045e1173f38554a0"
+    ],
+    ".unity-tools/脚手架/两阶段启动/README.md": [
+      "9c6a9cb495f0d34af5ef52478131cf2f882a9bfc8608bc93681f6bb4549d95d1"
+    ],
+    ".unity-tools/脚手架/功能模块/README.md": [
+      "1fd035c5a13a098963b031b23b23a41a9906d9ba82a6c4d93d94ae5e6f13eb86",
+      "4ec6a36f8cd6e8a80f550c2a7774b3cbcafc1c631b5c9ccb8c3096fcfae8ee72"
+    ],
+    ".unity-tools/脚手架/性能基准/README.md": [
+      "5d1b2d4dea4068b83f8e3b17b7eadbd4a6682e267ac1fab7404a43fd596fbf79",
+      "f3504a0eea9b5a17afee9540e7871963198aa988363856df28c88e50c702430d"
+    ],
+    ".unity-tools/脚手架/验收/run_unity_tests.py": [
+      "0322057c5902007b5564e7c0bca9076eccb438d6e7a66100dbba5d3112368e9d",
+      "3c7c545ecc340417de6ba6afed8ff188f693332a7c40f1bd794614c8c271b301",
+      "4f882fab42c97d4b0f56a4a975a77eba1099d68f8d5aa7b9e43ce1241e1de423",
+      "9a4a209a34e4165796d8315359a640e128610e1f1e1a1e9ffd2872dae03445c3",
+      "d1b2bc32a37b00e62c537df2d3e874a3fe5e406f367b96f6e365cf3296cf3eac",
+      "dc779d734563cea815d4061213c701763b256f085112c2a2adb26f5ee44862cd"
+    ],
+    ".unity-tools/设计文档/03-两阶段加载.md": [
+      "07db59278d17f0fa6252b1e7162b4de50c53fdcbe2386eacab5bc056a7ea4447",
+      "63895498e9b7809bdb02082e2103ab90e19505c0956019a1452f034fa51ccfd0"
+    ],
+    "AI工具链/Codex/install_compile.py": [
+      "a80c02fb041ffd08e1f0f16b04940871fe8ca75977cda0e03e8ff1edc7fb27f8",
+      "d8e41af3aee158affabfcb54ce535a594f99c5c369fdc4cb5c290e85cd4c4532"
+    ],
+    "AI工具链/Codex/local_install.py": [
+      "7655eea74b4dc4310d632832ebb0e254543fa25e9040e5574a9d64fbda6bb19e"
+    ],
+    "Install-Codex.py": [
+      "16a975c739e85c75e3973aae7a77ec840e1b57027427868c36dc63acf5c05781",
+      "234f5c9bc97120f22662dd0ffff3155c5367cbb662709220f563294b6161b05f",
+      "34aa3b7de9475d3fb263cd091ab09ed8666de9b708658216ff3209791089c676",
+      "35527a51fc223791ddb78b9950176dff320d4363684cad7264d013559ffcc03b",
+      "4090f103dc0a6a3350f991125c676fd32fdb6a036d94b19f1e40377e71563dd1",
+      "50e0cccd56e7f0fbf18aebe28b3aff5319010232adafee7db3dd846aae3c323d",
+      "5594088b23be1e7c308a9bed54a51d9e826aa5459fe24c3d824ac95180b6b6c8",
+      "589abf96e36c66df52449f6f884757c6c9867ba28331e5c03c07b6c95ddc4765",
+      "6991c22cc12aa06c05a87530d26dc8f05e666b1593a0c64ef4ccd622b445b705",
+      "7ef19f99d27a6b5a942f1b2da44b28cb7c6044572ae8ca0e92ad414a330755e3",
+      "817718b14fbc956a77b087ecc5a61a74782b1beb30e58484dbb8a778357ea63b",
+      "8da321a1a85a75d6e676444bac8ff4be4a69fb6ea25d4d1b619a7b670f3f5e2d",
+      "8f65c75cd92851a11a131975f3351f6f7d02bfd7ea1321cc52d3d5b72042fd73",
+      "9a7ce40348988b7f9aa5ab2af299abfe754f75b476b8f0553382b51b321931e4",
+      "9e9bb708b243379ce2b47701f6c2f2031c9861745123f47d452fe8c0595769ee",
+      "b352e5634086bcf52d3dbb9f15ab9a082044c8288650e2609b9f9693ba90d0a5",
+      "bec0de5e4dbe440b589fe6b6b97acfb118e32140f7df11c4aa8da6fb71e7d3ab",
+      "c4d9ccbd14fc48b4df3a183735f74a4339efd2e7a7173733fecd8e131c0f56fc",
+      "ca0c4280432bb8042a6e6c73e111740a595bf876e612f0b367857aec07dcf5da",
+      "ce383aedda0d261963854a10754e136f48c8dbdb58983dc4e971da27e5a99c1c",
+      "d0268f219e0ced552e2ab523f58767fc79e8814714140b74f9b218306d25aa1d"
+    ]
+  },
+  "guidance": [
+    "03aee18454fc2acc3274ebda73e9d5a54b8435bfd00d7452dfabd4bd4d2fad24",
+    "0c03bbe8ca83bb18a527b54a7b35076087668bb7c240b2d6a4ec348184a8cb14",
+    "0d341027ec33b771e3a39f68174d641be69df76cc2b87714434f6bdd0af835d7",
+    "2b0f05f01a7ec799d7f575bb259bd304d78ea91a3083ff6c4bb03804863b5946",
+    "2d0feda43ce51d6af3d831a5699aaf121513fddc0bad478a7d0dc944f983f794",
+    "3ce6c937383fba6065fd91aa5f09dd16c1f67b956beb08dd6aa41e6e07176604",
+    "40ad5eeb57bf131871636408cb1444190bcdd1b87928e79f4742915e0f9f56c3",
+    "43ce1fa57a44755ca1a6ba44e45ae43373d9bab54312770e986530a2c4b89813",
+    "4d9a29bf70cbeaede7556e9b2f1b952aa53249125243682937cc6e835977bae6",
+    "54a4a2a91496061e5c1a3eb648b1bb274b346bc2d52d7b2d104fc3f54b5ede42",
+    "5630498697b96c29e5c001f01670ad3023226f81c48fac96650446ac44024cac",
+    "58cfe2c9cea1dfd58efa966dc24872cb072c76e0b806ace65fc5bd5d01ae1c09",
+    "62be08ad06cf1269b929bc39109610faeefb1b57d241bd1fd95bc7cfe881bdd6",
+    "639bc982875a9ed9783c32ff002df18e73618363ea3982584e3dbaac8e27e7e1",
+    "79f7a8cbb04f367a81d3a18ee93d7db81d43a63676cf56d7408c0af79cde3dc5",
+    "7a823c0dba258c529cc8d273154e6987fa03c127935db3ba017c6c2a02bc00bc",
+    "a4f2170e74c00071348ed8531b91b0464f4c279201d667aeb67e97c85e415171",
+    "aa6ffb25f3cce06d335d8608fb091b8b64a5460d75d838dd845ad743bb4c8e8e",
+    "afcef0aa8bd9317858fc5b34b99e5edb447d90516997d00eb10ee4e35cb51f0f",
+    "b804eca85452bb3b3699af96b7e955b1d1a38b4afe8fad8625b7cd953cf615b0",
+    "c00487d34ad091e17035e8fb0d64d8693b2b3f9bdbf6314cbf347fd6959a5486",
+    "c2b44372fae614e67d7fc882c4f01aa50af1c7108b6ea70b7d46d92dcde6a154",
+    "d182cd35a6487af561391fbaeb1a8752fbe534499900187b03a8ecd30850155a",
+    "e825d12adbb48a74c039ab69558d01fff7acee244bad73fcb50c42295ad81e2e"
+  ]
+}

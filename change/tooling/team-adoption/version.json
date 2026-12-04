@@ -1,0 +1,27 @@
+{
+  "subCategory": "team-adoption",
+  "parentModule": "tooling",
+  "versions": [
+    {
+      "version": "v0.0.1",
+      "date": "2026-12-04",
+      "type": "minor",
+      "description": "按团队现有入口盘点工程，并在引入新做法前确认收益和成本",
+      "status": "archived",
+      "taskId": "team-method-adoption-20261204",
+      "outcome": "done",
+      "path": "change/tooling/team-adoption/tasks/team-method-adoption-20261204.md",
+      "materials": [
+        "06-knowledge-update.md",
+        "07-spec-delta.md"
+      ]
+    }
+  ],
+  "currentVersion": "v0.0.1",
+  "status": "archived",
+  "description": "按团队现有入口盘点工程，并在引入新做法前确认收益和成本",
+  "managedFiles": [
+    "06-knowledge-update.md",
+    "07-spec-delta.md"
+  ]
+}

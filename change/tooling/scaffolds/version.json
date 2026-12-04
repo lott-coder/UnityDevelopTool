@@ -1,0 +1,50 @@
+{
+  "subCategory": "scaffolds",
+  "parentModule": "tooling",
+  "versions": [
+    {
+      "version": "v0.0.1",
+      "date": "2026-12-04",
+      "type": "minor",
+      "description": "脚手架支持按目录检查 Prefab 和按固定面板负载采样",
+      "status": "archived",
+      "taskId": "scaffold-adoption-20261204",
+      "outcome": "done",
+      "path": "change/tooling/scaffolds/tasks/scaffold-adoption-20261204.md",
+      "materials": [
+        "06-knowledge-update.md",
+        "07-spec-delta.md"
+      ]
+    },
+    {
+      "version": "v0.0.2",
+      "date": "2026-12-04",
+      "type": "patch",
+      "description": "升级配表说明并保留项目人工出表入口",
+      "status": "archived",
+      "taskId": "caesar-table-authoring-guides-20261204",
+      "outcome": "done",
+      "path": "change/tooling/scaffolds/tasks/caesar-table-authoring-guides-20261204.md",
+      "materials": []
+    },
+    {
+      "version": "v0.0.3",
+      "date": "2026-12-04",
+      "type": "patch",
+      "description": "各 Unity 工程按源表和加载格式选择出表入口",
+      "status": "archived",
+      "taskId": "project-specific-luban-20261204",
+      "outcome": "done",
+      "path": "change/tooling/scaffolds/tasks/project-specific-luban-20261204.md",
+      "materials": [
+        "07-spec-delta.md"
+      ]
+    }
+  ],
+  "currentVersion": "v0.0.3",
+  "status": "archived",
+  "description": "各 Unity 工程按源表和加载格式选择出表入口",
+  "managedFiles": [
+    "07-spec-delta.md"
+  ]
+}

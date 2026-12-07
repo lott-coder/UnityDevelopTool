@@ -39,7 +39,7 @@ Unity 2021.3 的安装和复装会自动补齐 Pipeline 包，Windows x64 同时
 
 ## 工程配表
 
-处理配表任务时，先按[项目配表说明](.unity-tools/脚手架/ExcelToUnity/README.md)确认该表的源文件、现有导出入口和当前目标的加载代码。使用 Luban 的表按本工程配置选择匹配的生成命令和工作目录。使用 Excel 宏、Unity 菜单或其他生成器的表沿用各自入口。
+Codex 在 Unity 团队中担任程序。正式 Luban 出表由策划负责。程序按[项目配表说明](.unity-tools/脚手架/ExcelToUnity/README.md)核对表源、策划导出的代码与数据，以及当前目标的加载逻辑。程序仅在测试需要时运行本工程的 Luban 生成命令，使用测试副本，并将生成代码和数据写入测试目录。使用 Excel 宏、Unity 菜单或其他生成器的表沿用各自入口。
 
 ## 团队做法的沿用与变更
 

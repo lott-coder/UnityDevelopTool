@@ -350,6 +350,7 @@
       "b504128933d9586af70761e3c0759ac546fa482fd3fd18e661bd64f0ea922b40",
       "be60bac955f25542442fd0bc30e55b84d0377fefe4e56bc2725bb266c63047e0",
       "beb2f7a50d8f6e972b2ade957e7fc1dcfcbaa3af78f3c5a6726bae7cd69d58c8",
+      "c4ccfe5d634f2603b984e4f559c8cd35bc1955d0903269d45e24b00765662312",
       "e6c7ba0bc040b8fcab15c98bbfb66414dcf2b541164a359747508b2829446bd6",
       "ec460e4bc0ea6877c81a92e6b1601d0d8d3572727d65f0f18480f7e112e7f9b5",
       "eff9f1b3bccf6587caa671213e2a7d80278e79784921960f501445ef0ba68f8b"
@@ -358,10 +359,14 @@
       "ae7c074fbd2e7569fc749054289d7c1a89471fe32d93af0f2dc4717ea4fad1de"
     ],
     ".unity-tools/脚手架/UnityCLI/README.md": [
+      "89288254fcb0464b3059e18403583906049d2699bfdfde13b0982565a59868c3",
       "c5f37db0bc522ce1cf454314195c6fe3e5fe798a199406cab84d5e48f8975398"
     ],
     ".unity-tools/脚手架/UnityCLI/UnityCLI.ps1": [
       "4e88b3751e57854ac15322a33eae79c97b3892e4063833fdc7ad979414c5f1da"
+    ],
+    ".unity-tools/脚手架/UnityCLI/pipeline_install.py": [
+      "2718f03234caeadaca237b3719d7c02ac7ccc1b7aba167d974ee97e0d103cfb9"
     ],
     ".unity-tools/脚手架/UnityMCP/README.md": [
       "23b59f5d4748df8fa5fd2297f9697ec8dbab5ea88a66a18b54427d9d46a5de93",
@@ -518,6 +523,7 @@
       "e46fcffd89ab04507e42852fc653718cc3ee5671cd76754bf8edadd3feb73058"
     ],
     "AI工具链/Codex/mcp_install.py": [
+      "e7b43f61e4774e4cc87eef462a0e97a1e1fc90fce55592e2192277eb14e710dd",
       "fdabbc5760bef2dff90025af9c3c648923a36259b99de0ccfa027cbc75665d80"
     ],
     "AI工具链/Codex/parrelsync_install.py": [
@@ -525,6 +531,7 @@
     ],
     "AI工具链/Codex/upgrade-history.json": [
       "77940a90972b3866c5738170bab00c041e0afcdfa2ca0a715bc7423bb839372b",
+      "77d0a9a137a0c2129813daae548f30a132a4ec70d6a51236f07eb266b598a638",
       "8567ea7f89c879483896b8b466a552b56c3df337e1063f18e23c9b3097ce6456"
     ],
     "Install-Codex.cmd": [
@@ -570,6 +577,7 @@
   },
   "guidance": [
     "03aee18454fc2acc3274ebda73e9d5a54b8435bfd00d7452dfabd4bd4d2fad24",
+    "09f30b6f92494f254791780c37751c0aca0da201ec0c9f77d66554caba7a8d43",
     "0c03bbe8ca83bb18a527b54a7b35076087668bb7c240b2d6a4ec348184a8cb14",
     "0d341027ec33b771e3a39f68174d641be69df76cc2b87714434f6bdd0af835d7",
     "1823b088c633293735417fc0ada8f5656f9f0a9b381227abbf174d1c37457b11",
@@ -594,6 +602,7 @@
     "c2b44372fae614e67d7fc882c4f01aa50af1c7108b6ea70b7d46d92dcde6a154",
     "d182cd35a6487af561391fbaeb1a8752fbe534499900187b03a8ecd30850155a",
     "d4e5dad8050137ea39c2bd5cf4059a5ea61edd66ae56b7e3dc875dc3eedda667",
-    "e825d12adbb48a74c039ab69558d01fff7acee244bad73fcb50c42295ad81e2e"
+    "e825d12adbb48a74c039ab69558d01fff7acee244bad73fcb50c42295ad81e2e",
+    "f4d3f7223f4d32100f207cb7e71313b7cff39a111d7a3e58fdcb4d5f8535248e"
   ]
 }

@@ -7,7 +7,7 @@
 | [功能模块](功能模块/README.md) | 独立原型可用计数样例。已有战令或任务系统时，让界面直接读项目进度，用样例检查封顶和重开界面。 |
 | [两阶段启动](两阶段启动/README.md) | 已有读档和场景入口时，沿用项目启动顺序，用切号、失败重试、晚订阅三个场景验收。 |
 | [性能基准](性能基准/README.md) | 在测试场景反复打开固定数据的业务面板，用 [perf.py](性能基准/perf.py) 比较同机两个版本的中位数和 P95。 |
-| [项目配表与旧 TSV 迁移](ExcelToUnity/README.md) | 每张表沿用所属工程的工作簿和导出入口。Luban 表按当前目标读取的格式选择生成命令，宏表和多语言收集沿用各自入口。旧 TSV 可单独转换。 |
+| [项目配表与旧 TSV 迁移](ExcelToUnity/README.md) | 新项目自建玩法表默认用 Excel 和 Luban 生成 C# 类型与 JSON。现有工程和共用表沿用原工作簿与导出入口。Luban 表按当前目标读取的格式选择生成命令，宏表和多语言收集沿用各自入口。旧 TSV 可单独转换。 |
 | [Prefab 检查 UPM](Prefab检查/com.unitydeveloptool.prefab-audit/README.md) | 从磁盘安装后可选 Prefab 或目录，递归查缺脚本、显式必填引用。项目专有的 Spine 等资源规则继续用原检查器。 |
 | [Unity 测试入口](验收/run_unity_tests.py) | --editor、--project、--platform EditMode 或 PlayMode；每次创建独立 XML 和 Editor 日志，空用例或失败不会返回通过。 |
 | [Unity MCP](UnityMCP/README.md) | 在 Codex 中按实例查看活动场景、层级和组件，根据结果继续操作。终端里的 `unity-mcp` 使用同一通道。 |

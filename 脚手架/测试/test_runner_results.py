@@ -151,6 +151,34 @@ class ParrelSyncProjects(unittest.TestCase):
                     self.fail("No clone has the source dependencies")
             create.assert_not_called()
 
+    def test_same_package_version_cannot_hide_an_old_bootstrap_script(self):
+        stale, current = self.clone(0), self.clone(1)
+        for project, script in ((self.source, "new"), (stale, "old"), (current, "new")):
+            package = project / runner.BOOTSTRAP_PACKAGE
+            package.mkdir(parents=True)
+            (package / "package.json").write_text('{"version":"1.0.0"}')
+            (package / "Startup.cs").write_text(script)
+        with self.reserve(self.source) as chosen:
+            self.assertEqual(chosen, current)
+        with self.assertRaisesRegex(ValueError, "mcp-startup: Startup.cs"), self.reserve(stale):
+            self.fail("An old bootstrap script was accepted")
+
+    def test_open_editor_can_create_clone_with_the_cached_cli(self):
+        tools = self.source / ".unity-tools"
+        tools.mkdir()
+        (tools / "mcp-uv-path.txt").write_text("private-runtime", encoding="utf-8")
+        with patch.object(runner, "editor_is_open", return_value=True), \
+                patch.object(runner.shutil, "which", side_effect=[None, "private-runtime/uvx"]) as which, \
+                patch.object(runner.subprocess, "run", return_value=SimpleNamespace(
+                    returncode=0, stdout='{"result":{"success":true}}', stderr="")) as run:
+            runner.create_clone(self.source, SimpleNamespace(timeout=10), [])
+        self.assertEqual(which.call_args.args, ("uvx",))
+        self.assertEqual(which.call_args.kwargs, {"path": "private-runtime"})
+        command = run.call_args.args[0]
+        self.assertEqual(command[:7], ["private-runtime/uvx", "--offline", "--python", "3.12", "--from",
+                                      "mcpforunityserver==10.3.0", "unity-mcp"])
+        self.assertIn("CreateCloneFromCurrent", command[-1])
+
     def invoke(self, project, platform, *flags):
         argv = ["unity-test", "--project", str(project), "--platform", platform, "--editor", "Unity", *flags]
         with patch("sys.argv", argv), patch.object(runner, "check_editor", return_value="2021"), \

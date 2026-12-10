@@ -23,18 +23,22 @@ def package_state(project, safe_path, unity_version):
         project, safe_path, package=PACKAGE, version=VERSION, check_existing=None,
         required=("Editor/Unity.Pipeline.Editor.asmdef", "Editor/EditorPipelineStartup.cs"))
     lock = project / "Packages/packages-lock.json"
-    if missing and lock.is_file():
+    if missing and not (project / PACKAGE_PATH / mcp_install.STAMP).is_file() and lock.is_file():
         entry = json.loads(lock.read_text(encoding="utf-8-sig")).get("dependencies", {}).get(PACKAGE, {})
         if entry.get("depth", 0) > 0 and entry.get("source") != "embedded":
             return False, False
     return managed, missing
 
 
-def install_package(project):
+def package_bytes():
     data = BUNDLE.read_bytes()
     if hashlib.sha256(data).hexdigest() != SHA256:
         raise ValueError(f"Pipeline bundle failed SHA-256 verification: {BUNDLE}")
-    mcp_install.install_embedded(project, PACKAGE, VERSION, data)
+    return data
+
+
+def install_package(project):
+    mcp_install.install_embedded(project, PACKAGE, VERSION, package_bytes())
 
 
 def windows_client():

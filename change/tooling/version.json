@@ -40,10 +40,10 @@
       "description": "核验测试副本依赖与归档回执，统一工程维护入口并生成升级指纹"
     },
     "quality-gates": {
-      "currentVersion": "v0.0.1",
+      "currentVersion": "v0.0.2",
       "status": "archived",
       "path": "change/tooling/quality-gates",
-      "description": "在现有 Unity 测试、规格校验与自检入口复核目标和证据"
+      "description": "修复 Unity 测试副本、工具复装和归档检查"
     },
     "svn-commit": {
       "currentVersion": "v0.0.1",

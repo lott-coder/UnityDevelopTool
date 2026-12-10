@@ -19,7 +19,7 @@
 
 自动化 PlayMode、EditMode 和 MCP 交互验收默认使用目标工程的 ParrelSync 副本。仅当用户在当前任务中明确指定使用主 Editor Play 时，才按主工程路径选择实例，取得 `editor-lease` 租约，结束时只停止自己启动的 Play。
 
-1. 脚手架安装时沿用目标工程已有的 ParrelSync；缺少时安装随包提供的本机嵌入包。缺少空闲副本时调用插件的 `ClonesManager.CreateCloneFromCurrent()` 创建同级副本。原工程已打开时需要本机 `unity-mcp` CLI 和已连接的主 Editor，创建过程保持主 Editor 的 Play 状态。原工程关闭时由匹配版本的 Unity 批处理调用插件。副本共享 `Assets` 和 `ProjectSettings`，创建时复制 `Library` 和 `Packages`。依赖变更后，在 Clones Manager 同步 Packages，再关闭副本 Editor 以供批处理使用。
+1. 脚手架安装时沿用目标工程已有的 ParrelSync；缺少时安装随包提供的本机嵌入包。缺少空闲副本时调用插件的 `ClonesManager.CreateCloneFromCurrent()` 创建同级副本。原工程已打开时通过已连接的 Editor 和本机 `unity-mcp` 创建，保持主 Editor 的 Play 状态。终端找不到 `unity-mcp` 时，尝试从已准备的 `uv` 环境离线调用缓存中的客户端；缓存缺失时，按 [MCP 配置](UnityMCP/README.md#3-用-cli-核对目标工程)准备 CLI，或在 Clones Manager 建立副本。原工程关闭时由匹配版本的 Unity 批处理调用插件。副本共享 `Assets` 和 `ProjectSettings`，创建时复制 `Library` 和 `Packages`。依赖变更后，在 Clones Manager 同步 Packages，再关闭副本 Editor 以供批处理使用。
 2. 每个会话从已安装工具的原工程根目录运行下列命令，将 `$editor` 设为匹配工程版本的 Unity 可执行文件，按会话替换 `--filter` 的测试名。省略筛选会运行整个 Play Mode 套件。
 
 ```powershell
@@ -31,6 +31,6 @@ $editor = 'D:\Unity\Unity 2021.3.53f1\Editor\Unity.exe'
 
 已知目标测试程序集时，用 `--assembly` 指定 asmdef 的 name。多个目标可以重复传参，在同一次 Unity 运行中执行。每个目标的 XML 节点至少要有一个通过的用例；目标缺失或全部跳过时，运行器报告程序集名。全量回归可省略程序集和用例筛选。
 
-领取副本时，运行器核对原工程与副本的 `Packages/manifest.json` 和 `Packages/packages-lock.json`，忽略 JSON 排版差异。自动分配优先选择依赖一致的空闲副本。空闲候选都需要同步时，错误中会列出副本、文件和差异包名；在 Clones Manager 同步后重试。Editor 是否占用以系统锁为准，异常退出留下的锁文件可保留。
+领取副本时，运行器核对原工程与副本的 `Packages/manifest.json` 和 `Packages/packages-lock.json`，忽略 JSON 排版差异，并核对本工具 MCP 启动包的文件内容（跳过 Unity `.meta` 文件）。自动分配优先选择校验一致的空闲副本。空闲候选都需要同步时，错误中会列出副本、文件和差异包名；在 Clones Manager 同步后重试。Editor 是否占用以系统锁为准，异常退出留下的锁文件可保留。
 
 指定某个副本时传 `--project <副本路径>`，运行器核对共享目录后只使用该副本。指定副本忙时默认立即报告，传 `--clone-wait <秒>` 可限时等待。已有命令中的 `--parrelsync` 仍可用于原工程。旧 CI 命令请移除 `--direct`，以便从检出目录创建或复用 ParrelSync 副本。

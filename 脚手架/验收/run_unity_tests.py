@@ -16,6 +16,9 @@ import time
 import xml.etree.ElementTree as ET
 
 
+BOOTSTRAP_PACKAGE = "Packages/com.unitydeveloptool.mcp-startup"
+
+
 def check_editor(project, editor):
     version_file = project / "ProjectSettings/ProjectVersion.txt"
     if not (project / "Assets").is_dir() or not version_file.is_file():
@@ -138,8 +141,17 @@ def create_clone(source, args, existing):
     method = "ParrelSync.ClonesManager.CreateCloneFromCurrent"
     if editor_is_open(source / "Temp/UnityLockfile"):
         cli = shutil.which("unity-mcp")
-        if not cli:
-            raise ValueError("Creating a clone from the open Editor needs the unity-mcp CLI and a connected Editor.")
+        if cli:
+            command = [cli]
+        else:
+            path_file = source / ".unity-tools/mcp-uv-path.txt"
+            uv_dir = path_file.read_text(encoding="utf-8-sig").strip() if path_file.is_file() else ""
+            uvx = (shutil.which("uvx", path=uv_dir) if uv_dir else None) or shutil.which("uvx")
+            if not uvx:
+                raise ValueError("Creating a clone from the open Editor needs a connected Editor and unity-mcp. "
+                                 "See the UnityMCP README for CLI setup, or create the clone in Clones Manager.")
+            # Reuse the same pinned CLI from the local MCP cache without installing a global tool.
+            command = [uvx, "--offline", "--python", "3.12", "--from", "mcpforunityserver==10.3.0", "unity-mcp"]
         # MCP for Unity identifies an Editor by the SHA-1 of Application.dataPath.
         assets = (source / "Assets").as_posix()
         instance = hashlib.sha1(assets.encode("utf-8")).hexdigest()[:16]
@@ -152,8 +164,8 @@ def create_clone(source, args, existing):
                 'var clone = ' + method + '(); '
                 'if (clone == null) throw new System.InvalidOperationException("ParrelSync could not create '
                 'another clone. Check the plugin limit and Editor log."); return clone.projectPath;')
-        command = [cli, "--host", "127.0.0.1", "--instance", instance, "--timeout", str(args.timeout),
-                   "--format", "json", "code", "execute", code]
+        command.extend(["--host", "127.0.0.1", "--instance", instance, "--timeout", str(args.timeout),
+                        "--format", "json", "code", "execute", code])
         reply = subprocess.run(command, capture_output=True, encoding="utf-8", errors="replace",
                                timeout=args.timeout + 10)
         # Some CLI versions append a human-readable line to the JSON response.
@@ -164,7 +176,9 @@ def create_clone(source, args, existing):
             result = {}
         if reply.returncode or not isinstance(result, dict) or result.get("success") is not True:
             raise ValueError("Could not create a ParrelSync clone in the open Editor. Check the package and "
-                             "the local MCP connection for {}. {}".format(source, (reply.stdout + reply.stderr).strip()))
+                             "the local MCP connection for {}. If the CLI is missing from the local cache, "
+                             "see the UnityMCP README or use Clones Manager. {}"
+                             .format(source, (reply.stdout + reply.stderr).strip()))
     else:
         parent = args.output.resolve() if args.output else source / "Logs/unity-develop-tool"
         parent.mkdir(parents=True, exist_ok=True)
@@ -209,6 +223,18 @@ def package_differences(source, clone):
         settings = sorted(k for k in original.keys() | copy.keys()
                           if k != "dependencies" and (k not in original or k not in copy or original[k] != copy[k]))
         differences.append(name + ": " + ", ".join(keys + settings or ["dependencies"]))
+    if not differences:
+        # This small package has shipped code updates without a package version bump.
+        original, copy = source / BOOTSTRAP_PACKAGE, clone / BOOTSTRAP_PACKAGE
+        def files(folder):
+            return {path.relative_to(folder) for path in folder.rglob("*")
+                    if path.is_file() and path.suffix != ".meta"}
+        original_files, copy_files = files(original), files(copy)
+        changed = original_files ^ copy_files
+        changed.update(path for path in original_files & copy_files
+                       if (original / path).read_bytes() != (copy / path).read_bytes())
+        if changed:
+            differences.append(BOOTSTRAP_PACKAGE + ": " + ", ".join(path.as_posix() for path in sorted(changed)))
     return differences
 
 

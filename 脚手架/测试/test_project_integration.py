@@ -237,6 +237,21 @@ class ProjectIntegration(unittest.TestCase):
         self.assertFalse(report.exists())
         self.assertFalse(module.exists())
 
+    def test_doctor_rejects_invalid_and_diverged_module_index(self):
+        self.assertEqual(self.install().returncode, 0)
+        saved = self.save("direct", "indexed")
+        self.assertEqual(saved.returncode, 0, saved.stderr)
+        module = Path(saved.stdout.strip()).parents[2] / "version.json"
+        diverged = json.loads(module.read_bytes())
+        diverged["subCategories"] = {}
+        for content, diagnostic in (("{", "Invalid JSON"), (json.dumps(diverged), "disagrees")):
+            module.write_text(content, encoding="utf-8")
+            doctor = self.install("--doctor")
+            self.assertNotEqual(doctor.returncode, 0)
+            self.assertIn("change/_misc/version.json", doctor.stderr)
+            self.assertIn(diagnostic, doctor.stderr)
+            self.assertEqual(module.read_text(encoding="utf-8"), content)
+
     @unittest.skipUnless(shutil.which("pwsh") or shutil.which("powershell"), "PowerShell unavailable")
     def test_installed_launcher_routes_self_maintenance_to_its_own_project(self):
         self.assertEqual(self.install().returncode, 0)
@@ -346,6 +361,31 @@ class ProjectIntegration(unittest.TestCase):
             self.assertEqual(result.returncode, expected, result.stderr)
             self.assertEqual(manifest.read_bytes(), original)
             self.assertFalse((packages/"com.coplaydev.unity-mcp").exists())
+        self.assertEqual(self.install("--doctor").returncode, 0)
+
+    def test_reinstall_repairs_missing_mcp_and_pipeline_files(self):
+        self.assertEqual(self.install().returncode, 0)
+        packages = self.project / "Packages"
+        targets = [packages / "com.coplaydev.unity-mcp/Editor/Services/MCPServiceLocator.cs",
+                   packages / "com.unity.pipeline/package.json"]
+        original = [path.read_bytes() for path in targets]
+        for path in targets:
+            path.unlink()
+        custom = packages / "com.unity.pipeline/.local-note"
+        custom.write_text("workstation note")
+        preview = self.install("--dry-run")
+        doctor = self.install("--doctor")
+        self.assertEqual(preview.returncode, 0, preview.stderr)
+        self.assertEqual(doctor.returncode, 1, doctor.stderr)
+        for output in (preview.stdout, doctor.stdout):
+            self.assertIn("MCP package repair required", output)
+            self.assertIn("Pipeline package repair required", output)
+        self.assertFalse(any(path.exists() for path in targets))
+        local = self.project / "UnityDevelopTool~/Install-Codex.py"
+        repaired = execute(local, "--project", self.project)
+        self.assertEqual(repaired.returncode, 0, repaired.stderr)
+        self.assertEqual([path.read_bytes() for path in targets], original)
+        self.assertEqual(custom.read_text(), "workstation note")
         self.assertEqual(self.install("--doctor").returncode, 0)
 
     def test_parrelsync_offline_install_repair_and_preserve_edits(self):

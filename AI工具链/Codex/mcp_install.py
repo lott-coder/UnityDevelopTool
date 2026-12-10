@@ -37,13 +37,14 @@ def package_state(project, safe_path, *, package=PACKAGE, version=VERSION,
     folder = project / package_path
     stamp = safe_path(project, package_path + "/" + STAMP)
     if stamp.is_file():
-        for rel in ("package.json", *required):
-            if not safe_path(project, package_path + "/" + rel).is_file():
-                raise ValueError(f"Incomplete {package} package: {folder / rel}")
-        meta = json.loads((folder / "package.json").read_text(encoding="utf-8-sig"))
-        if (meta.get("name"), meta.get("version")) != (package, version):
+        paths = [safe_path(project, package_path + "/" + rel) for rel in ("package.json", *required)]
+        if stamp.read_text(encoding="ascii").strip() != version:
             raise ValueError(f"Unexpected {package} package identity in {folder}")
-        return True, False
+        if paths[0].is_file():
+            meta = json.loads(paths[0].read_text(encoding="utf-8-sig"))
+            if (meta.get("name"), meta.get("version")) != (package, version):
+                raise ValueError(f"Unexpected {package} package identity in {folder}")
+        return True, not all(path.is_file() for path in paths)
     for manifest in (project / "Packages").glob("*/package.json"):
         meta = json.loads(manifest.read_text(encoding="utf-8-sig"))
         if meta.get("name") == package:
@@ -82,26 +83,40 @@ def install_package(project):
     install_embedded(project, PACKAGE, VERSION, package_bytes())
 
 
+def embedded_files(package, data):
+    with tarfile.open(fileobj=io.BytesIO(data), mode="r:gz") as archive:
+        for member in archive:
+            rel = PurePosixPath(member.name)
+            if not rel.parts or rel.parts[0] != "package" or ".." in rel.parts:
+                raise ValueError(f"Unexpected {package} archive path: {member.name}")
+            if member.isdir():
+                continue
+            if not member.isfile() or len(rel.parts) < 2:
+                raise ValueError(f"Unexpected {package} archive member: {member.name}")
+            with archive.extractfile(member) as stream:
+                yield PurePosixPath(*rel.parts[1:]), stream.read()
+
+
+def repair_embedded(project, package, data, safe_path):
+    missing = []
+    for name, content in embedded_files(package, data):
+        path = safe_path(project, f"Packages/{package}/{name}")
+        if not path.exists():
+            missing.append((path, content, None))
+    return missing
+
+
 def install_embedded(project, package, version, data):
     target = project / "Packages" / package
     target.parent.mkdir(parents=True, exist_ok=True)
     # Keep partial downloads/extractions outside Packages so UPM sees one complete package.
     with tempfile.TemporaryDirectory(dir=project / ".unity-tools") as stage:
         unpacked = Path(stage) / package
-        with tarfile.open(fileobj=io.BytesIO(data), mode="r:gz") as archive:
-            for member in archive:
-                rel = PurePosixPath(member.name)
-                if not rel.parts or rel.parts[0] != "package" or ".." in rel.parts:
-                    raise ValueError(f"Unexpected {package} archive path: {member.name}")
-                path = unpacked.joinpath(*rel.parts[1:])
-                if member.isdir():
-                    path.mkdir(parents=True, exist_ok=True)
-                elif member.isfile():
-                    path.parent.mkdir(parents=True, exist_ok=True)
-                    with archive.extractfile(member) as src, path.open("xb") as dest:
-                        shutil.copyfileobj(src, dest)
-                else:
-                    raise ValueError(f"Unexpected {package} archive member: {member.name}")
+        for rel, content in embedded_files(package, data):
+            path = unpacked.joinpath(*rel.parts)
+            path.parent.mkdir(parents=True, exist_ok=True)
+            with path.open("xb") as stream:
+                stream.write(content)
         (unpacked / STAMP).write_text(version, encoding="ascii")
         try:
             unpacked.rename(target)

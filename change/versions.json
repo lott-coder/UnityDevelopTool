@@ -53,10 +53,10 @@
           "description": "核验测试副本依赖与归档回执，统一工程维护入口并生成升级指纹"
         },
         "quality-gates": {
-          "currentVersion": "v0.0.1",
+          "currentVersion": "v0.0.2",
           "status": "archived",
           "path": "change/tooling/quality-gates",
-          "description": "在现有 Unity 测试、规格校验与自检入口复核目标和证据"
+          "description": "修复 Unity 测试副本、工具复装和归档检查"
         },
         "svn-commit": {
           "currentVersion": "v0.0.1",
@@ -253,6 +253,12 @@
       "input": "345d7dc14d7db270b5034b3fb78ab135c310f3300cc3cae639a14986ca844759",
       "report": "3d3cb95633632857f1f4e9c3c1c3703289212e24c833e9d5fe39201bfb9f115d",
       "path": "change/tooling/unity-mcp-cli/tasks/pipeline-default-install-20261204.md"
+    },
+    "verified-review-fixes-20261210": {
+      "id": "verified-review-fixes-20261210",
+      "input": "153fb2a3304170786f364153db55169fcc2d7cd345d586ddab2da9d7b986a7cd",
+      "report": "30be473d7e9e1d492c177af75c45d888cc87241131644725fd5e9c2b9130d1f1",
+      "path": "change/tooling/quality-gates/tasks/verified-review-fixes-20261210.md"
     }
   }
 }

@@ -276,6 +276,16 @@ class ThreeLayers(unittest.TestCase):
         self.assertNotIn("## 复测", self.read("knowledge/shop/general.md"))
         self.assertIn("新方法", self.read("knowledge/shop/重试.md"))
 
+    def test_first_split_preserves_relative_link_targets(self):
+        body = ('[同层](other.md#setup) · [上层](../Assets/example.cs) · '
+                '![图](<figures/a b.png>) · [站点](https://example.com/path) · [段落](#旧方法)\n\n'
+                '[入口]: other.md "说明"\n\n`[例子](example.md)`\n\n```md\n[例子](example.md)\n```')
+        self.archive("one", behavior_changed=False, knowledge_update="## UPSERT 旧方法\n" + body)
+        self.archive("split", behavior_changed=False, knowledge_update="## TOPIC 重试\n## UPSERT 复测\n新方法。")
+        expected = body.replace("other.md", "../other.md").replace("../Assets", "../../Assets")
+        expected = expected.replace("<figures/", "<../figures/")
+        self.assertIn(expected, self.read("knowledge/shop/general.md"))
+
     def test_split_page_conflicts_and_preview(self):
         self.archive("first", spec_delta="## TOPIC reset\n" + scenario("ADDED", "R1", "首次", "写入一次"))
         self.cli("init", "--module", "shop", "--subcategory", "claims", "--id", "w")

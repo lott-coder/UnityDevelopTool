@@ -47,10 +47,21 @@ def check_module_indices(tx):
     index = object_at(tx, "change/versions.json", {})
     validate_global_index(index)
     errors = []
-    for module in sorted(index["modules"]):
+    for module, entry in sorted(index["modules"].items()):
         path = f"change/{label(module, 'module')}/version.json"
-        if not checked(tx.root, path).is_file():
-            errors.append("Missing registered module index: " + path)
+        try:
+            if tx.read(path) is None:
+                errors.append("Missing registered module index: " + path)
+                continue
+            info = object_at(tx, path, {})
+        except ValueError as exc:
+            errors.append(str(exc))
+            continue
+        if info.get("module", module) != module or not isinstance(info.get("subCategories", {}), dict):
+            errors.append(f"Invalid module index: {path}")
+        for key in ("currentSubCategory", "status", "subCategories"):
+            if key in entry and (key not in info or info[key] != entry[key]):
+                errors.append(f"{path} disagrees with change/versions.json: {key}")
     for receipt in index["tasks"].values():
         path = receipt["path"]
         report = checked(tx.root, path)

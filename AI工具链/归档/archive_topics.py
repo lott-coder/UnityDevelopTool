@@ -7,6 +7,30 @@ from archive_store import digest, encoded_json, label
 
 MARKER = "<!-- archive-topics -->"
 KNOWLEDGE_EDIT = re.compile(r"(UPSERT|REMOVED)\s+(.+)")
+LINK_DESTINATION = re.compile(
+    r"(?<!`)(?P<ticks>`+)(?!`).*?(?<!`)(?P=ticks)(?!`)|"
+    r"(?P<prefix>(?<!\\)\]\([ \t]*|^ {0,3}\[[^\]]+\]:[ \t]*)"
+    r"(?P<target><[^<>\n]*>|(?:\\.|[^\s()<>\\]|\([^()\n]*\))+)")
+
+
+def moved_topic_content(text):
+    """Keep destinations relative to the old module location when moving down one directory."""
+    def rebase(match):
+        target = match["target"]
+        if not target:
+            return match[0]
+        path = target.strip("<>")
+        if not path or path.startswith(("/", "#", "?")) or re.match(r"[a-zA-Z][a-zA-Z0-9+.-]*:", path):
+            return match[0]
+        prefix = match["prefix"]
+        return prefix + ("<../" + target[1:] if target.startswith("<") else "../" + target)
+
+    parts = []
+    end = 0
+    for offset, line in headings(text, r"(?! {4}|\t).*"):
+        parts.extend((text[end:offset], LINK_DESTINATION.sub(rebase, line[0])))
+        end = offset + len(line[0])
+    return "".join(parts) + text[end:]
 
 
 def topic_pages(tx, layer, module):
@@ -85,8 +109,8 @@ def merge_documents(tx, layer, module, delta, version, day, default_topic):
         index = f"# {module} 模块{title}\n\n{MARKER}\n"
         if original:
             previous = add_topic("general")
-            contents[previous] = original
-            changed[previous] = original
+            contents[previous] = moved_topic_content(original)
+            changed[previous] = contents[previous]
     else:
         contents = {path: tx.text(path) for path in pages.values()}
 

@@ -15,13 +15,25 @@
         "06-knowledge-update.md",
         "07-spec-delta.md"
       ]
+    },
+    {
+      "version": "v0.0.2",
+      "date": "2026-12-10",
+      "type": "patch",
+      "description": "修复 Unity 测试副本、工具复装和归档检查",
+      "status": "archived",
+      "taskId": "verified-review-fixes-20261210",
+      "outcome": "done",
+      "path": "change/tooling/quality-gates/tasks/verified-review-fixes-20261210.md",
+      "materials": [
+        "07-spec-delta.md"
+      ]
     }
   ],
-  "currentVersion": "v0.0.1",
+  "currentVersion": "v0.0.2",
   "status": "archived",
-  "description": "在现有 Unity 测试、规格校验与自检入口复核目标和证据",
+  "description": "修复 Unity 测试副本、工具复装和归档检查",
   "managedFiles": [
-    "06-knowledge-update.md",
     "07-spec-delta.md"
   ]
 }

@@ -172,6 +172,9 @@ def install(project, dry_run, doctor, editor=None, compile_timeout=600):
     existing_parrelsync, new_parrelsync, repairs = parrelsync_install.plan(project, safe_path)
     unity_version = install_compile.project_version(project)
     managed_pipeline, need_pipeline = pipeline_install.package_state(project, safe_path, unity_version)
+    embedded = [(name, module, (project / module.PACKAGE_PATH / mcp_install.STAMP).is_file())
+                for name, module, needed in (("MCP", mcp_install, need_package),
+                                             ("Pipeline", pipeline_install, need_pipeline)) if needed]
     client = pipeline_install.windows_client()
     need_client = client is not None and not client.is_file()
     if client and not need_client:
@@ -203,12 +206,11 @@ def install(project, dry_run, doctor, editor=None, compile_timeout=600):
     previous_uv = uv_file.read_bytes() if uv_file.exists() else None
     if uv_dir and previous_uv != str(uv_dir).encode("utf-8"):
         changes.append((uv_file, str(uv_dir).encode("utf-8"), previous_uv))
-    if need_package:
-        print("MCP package required: " + mcp_install.PACKAGE_PATH + "@" + mcp_install.VERSION)
+    for name, module, repair in embedded:
+        action = "repair required" if repair else "required"
+        print(f"{name} package {action}: {module.PACKAGE_PATH}@{module.VERSION}")
     if new_parrelsync:
         print("ParrelSync package required: " + parrelsync_install.PACKAGE_PATH + " (upstream tag " + parrelsync_install.VERSION + ")")
-    if need_pipeline:
-        print(f"Pipeline package required: {pipeline_install.PACKAGE_PATH}@{pipeline_install.VERSION}")
     if need_client:
         print(f"Unity CLI required: {client}")
     if not uv_dir:
@@ -221,6 +223,9 @@ def install(project, dry_run, doctor, editor=None, compile_timeout=600):
         if changes or exclusions or need_package or new_parrelsync or need_pipeline or need_client or not uv_dir:
             return 1
     if not dry_run:
+        for _, module, repair in embedded:
+            if repair:
+                changes.extend(mcp_install.repair_embedded(project, module.PACKAGE, module.package_bytes(), safe_path))
         for path, data, old in exclusions:
             publish_file(path, data, old)
         verify_git_exclusions(project, protected)
@@ -230,14 +235,12 @@ def install(project, dry_run, doctor, editor=None, compile_timeout=600):
             safe_path(project, ".unity-tools/mcp-venv/pyvenv.cfg")
             uv_dir = mcp_install.install_uv(project)
             publish_file(uv_file, str(uv_dir).encode("utf-8"), previous_uv)
-        if need_package:
-            (project / ".unity-tools").mkdir(exist_ok=True)
-            mcp_install.install_package(project)
         if new_parrelsync:
             parrelsync_install.install_package(project, new_parrelsync)
-        if need_pipeline:
-            (project / ".unity-tools").mkdir(exist_ok=True)
-            pipeline_install.install_package(project)
+        for _, module, repair in embedded:
+            if not repair:
+                (project / ".unity-tools").mkdir(exist_ok=True)
+                module.install_package(project)
         # Publish the activation package after its dependency and runtime path are ready.
         changes.sort(key=lambda change: project / mcp_install.BOOTSTRAP in change[0].parents)
         for path, data, old in changes:

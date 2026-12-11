@@ -1,0 +1,27 @@
+{
+  "subCategory": "ui-design",
+  "parentModule": "tooling",
+  "versions": [
+    {
+      "version": "v0.0.1",
+      "date": "2026-12-11",
+      "type": "minor",
+      "description": "发行通用 UGUI 界面制作技能和 PSD 辅助脚本",
+      "status": "archived",
+      "taskId": "unity-ui-design-20261211",
+      "outcome": "done",
+      "path": "change/tooling/ui-design/tasks/unity-ui-design-20261211.md",
+      "materials": [
+        "06-knowledge-update.md",
+        "07-spec-delta.md"
+      ]
+    }
+  ],
+  "currentVersion": "v0.0.1",
+  "status": "archived",
+  "description": "发行通用 UGUI 界面制作技能和 PSD 辅助脚本",
+  "managedFiles": [
+    "06-knowledge-update.md",
+    "07-spec-delta.md"
+  ]
+}

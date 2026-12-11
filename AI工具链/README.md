@@ -14,6 +14,7 @@
 
 | 原技能 | Unity 技能 | 用途 |
 | --- | --- | --- |
+| roblox-ui-design · SG3 PSD 拼 UI | [unity-ui-design](skills/unity-ui-design/SKILL.md) | 依据需求、设计稿、参考图或已有界面搭建与验收 UGUI Prefab |
 | brainstorm-design | [unity-gameplay-discovery](skills/unity-gameplay-discovery/SKILL.md) | 比较玩家规则和可观察目标 |
 | brainstorm-develop | [unity-technical-design](skills/unity-technical-design/SKILL.md) | 比较实现、兼容、工期和回退 |
 | knowledge-get | [unity-knowledge-get](skills/unity-knowledge-get/SKILL.md) | 按路径/关键词查当前知识，按需纳入历史 |

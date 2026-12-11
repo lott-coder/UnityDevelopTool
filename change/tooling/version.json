@@ -68,6 +68,12 @@
       "status": "archived",
       "path": "change/tooling/team-adoption",
       "description": "按团队现有入口盘点工程，并在引入新做法前确认收益和成本"
+    },
+    "ui-design": {
+      "currentVersion": "v0.0.1",
+      "status": "archived",
+      "path": "change/tooling/ui-design",
+      "description": "发行通用 UGUI 界面制作技能和 PSD 辅助脚本"
     }
   }
 }

@@ -8,7 +8,7 @@
 | [开发规范](开发规范/README.md) | 工程实施、审核和交付约定，以及从七个 Unity 工程提炼的[属性与方法设计惯例](开发规范/Unity项目源码惯例.md)。 |
 | [设计文档](设计文档/README.md) | 6 篇架构决策指南，从模块通信、两阶段启动到数据恢复和拆分。 |
 | [系统设计](系统设计/README.md) | 通用系统设计、四个原案例的 Unity 演练，以及[七个 Unity 工程的源码案例](系统设计/20-Unity项目源码案例/README.md)。 |
-| [AI工具链](AI工具链/README.md) | 5 个 Codex 自定义 Agent、9 个 skill、4 个命令映射、Editor 协作租约和独立归档。 |
+| [AI工具链](AI工具链/README.md) | 5 个 Codex 自定义 Agent、10 个 skill、4 个命令映射、Editor 协作租约和独立归档。 |
 
 ## 在 Unity 项目中启用
 

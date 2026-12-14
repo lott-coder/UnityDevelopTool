@@ -74,6 +74,12 @@
       "status": "archived",
       "path": "change/tooling/ui-design",
       "description": "发行通用 UGUI 界面制作技能和 PSD 辅助脚本"
+    },
+    "quality-checks": {
+      "currentVersion": "v0.0.2",
+      "status": "archived",
+      "path": "change/tooling/quality-checks",
+      "description": "独立体验评审转入策划工作区"
     }
   }
 }

@@ -58,6 +58,69 @@ class RunnerResults(unittest.TestCase):
             self.verdict("<test-run")
 
 
+class EditorLogResults(unittest.TestCase):
+    conversion = "ExecutionEngineException: String conversion error: Illegal byte sequence\n"
+    stack = ("  at System.Reflection.Assembly.GetName ()\n"
+             "  at Unity.Pipeline.RuntimePipelineDriver.ShouldScanForCodeReload (Assembly assembly)\n")
+
+    def invoke(self, log, *, strict=False, result="Passed", exit_code=0):
+        with tempfile.TemporaryDirectory() as temp:
+            def execute(cmd, timeout):
+                if log is not None:
+                    Path(cmd[cmd.index("-logFile") + 1]).write_bytes(log.encode("utf-8-sig"))
+                path = Path(cmd[cmd.index("-testResults") + 1])
+                path.write_text(f'<test-run result="{result}"><test-case result="{result}"/></test-run>')
+                return SimpleNamespace(returncode=exit_code)
+
+            argv = ["unity-test", "--project", temp, "--platform", "PlayMode", "--editor", "Unity"]
+            if strict:
+                argv.append("--strict-log")
+            with patch("sys.argv", argv), patch.object(runner, "check_editor", return_value="2021"), \
+                    patch.object(runner, "test_project") as project, \
+                    patch.object(runner.subprocess, "run", side_effect=execute), \
+                    redirect_stderr(io.StringIO()) as errors, redirect_stdout(io.StringIO()):
+                project.return_value.__enter__.return_value = Path(temp)
+                status = runner.main()
+                return status, errors.getvalue()
+
+    def test_known_pipeline_and_other_exceptions_are_separate_and_counted_once(self):
+        log = (self.conversion + self.stack) * 2 + "System.NullReferenceException: private data\n"
+        status, report = self.invoke(log)
+        self.assertEqual(status, 0)
+        self.assertIn("known Pipeline string conversion exception x2 (first line 1", report)
+        self.assertIn("other exceptions x1 (first line 7, System.NullReferenceException)", report)
+        self.assertNotIn("private data", report)
+        self.assertEqual(self.invoke(self.conversion + self.stack, strict=True)[0], 2)
+
+    def test_unrelated_stack_and_incomplete_conversion_stay_unknown(self):
+        log = (self.conversion + "  at Game.Other ()\n\n" + self.stack
+               + "Unhandled Exception: Foo.BarException: another issue\n" + self.conversion)
+        status, report = self.invoke(log, strict=True)
+        self.assertEqual(status, 2)
+        self.assertIn("other exceptions x3", report)
+        self.assertNotIn("known Pipeline", report)
+
+    def test_strict_mode_ignores_normal_messages_and_long_line_continuations(self):
+        log = ("Unity.TestRunner:ExecuteEnumerableAndRecordExceptions ()\n"
+               "Checking NullReferenceException: expected case\n" + self.stack
+               + "x" * 65536 + "Exception: still part of a payload\n")
+        self.assertEqual(self.invoke(log, strict=True), (0, ""))
+
+    def test_missing_empty_or_whitespace_logs_are_diagnostic_by_default(self):
+        for log in (None, "", "\n   \n"):
+            with self.subTest(log=log):
+                status, errors = self.invoke(log)
+                self.assertEqual(status, 0)
+                self.assertIn("WARNING: Editor.log", errors)
+                self.assertEqual(self.invoke(log, strict=True)[0], 2)
+
+    def test_strict_check_preserves_xml_failures_and_editor_errors(self):
+        self.assertEqual(self.invoke(None, strict=True, result="Failed")[0], 1)
+        status, errors = self.invoke(self.conversion, strict=True, exit_code=3)
+        self.assertEqual(status, 2)
+        self.assertIn("Unity exited 3", errors)
+
+
 class ParrelSyncProjects(unittest.TestCase):
     def setUp(self):
         temp = tempfile.TemporaryDirectory()

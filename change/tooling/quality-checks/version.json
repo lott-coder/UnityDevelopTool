@@ -1,0 +1,39 @@
+{
+  "subCategory": "quality-checks",
+  "parentModule": "tooling",
+  "versions": [
+    {
+      "version": "v0.0.1",
+      "date": "2026-12-14",
+      "type": "minor",
+      "description": "补齐受管插件自检、测试日志诊断与成品体验评审",
+      "status": "archived",
+      "taskId": "unity-tooling-quality-20261214",
+      "outcome": "done",
+      "path": "change/tooling/quality-checks/tasks/unity-tooling-quality-20261214.md",
+      "materials": [
+        "06-knowledge-update.md",
+        "07-spec-delta.md"
+      ]
+    },
+    {
+      "version": "v0.0.2",
+      "date": "2026-12-14",
+      "type": "patch",
+      "description": "独立体验评审转入策划工作区",
+      "status": "archived",
+      "taskId": "experience-reviewer-to-planning-20261214",
+      "outcome": "done",
+      "path": "change/tooling/quality-checks/tasks/experience-reviewer-to-planning-20261214.md",
+      "materials": [
+        "07-spec-delta.md"
+      ]
+    }
+  ],
+  "currentVersion": "v0.0.2",
+  "status": "archived",
+  "description": "独立体验评审转入策划工作区",
+  "managedFiles": [
+    "07-spec-delta.md"
+  ]
+}

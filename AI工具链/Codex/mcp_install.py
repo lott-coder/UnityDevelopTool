@@ -6,6 +6,7 @@ import os
 from pathlib import Path, PurePosixPath
 import re
 import shutil
+import stat
 import subprocess
 import sys
 import tarfile
@@ -18,6 +19,7 @@ VERSION = "10.3.0"
 PACKAGE_PATH = "Packages/" + PACKAGE
 BOOTSTRAP = "Packages/com.unitydeveloptool.mcp-startup"
 STAMP = ".unity-tools-installed"
+INVENTORY = "packages/embedded-files.json"
 SHA256 = "ce3db94435c5de80dc7ded639fa09151a9a86a7ddeb889467020ee0b5e1ed5e8"
 
 
@@ -97,9 +99,60 @@ def embedded_files(package, data):
                 yield PurePosixPath(*rel.parts[1:]), stream.read()
 
 
-def repair_embedded(project, package, data, safe_path):
+def inspect_managed(project, module, safe_path):
+    """Check only the pinned files of a stamped install. Never fetch or extract during doctor."""
+    folder = project / module.PACKAGE_PATH
+    record = json.loads((Path(__file__).parent / INVENTORY).read_text(encoding="utf-8"))[module.PACKAGE]
+    if (record["version"] != module.VERSION or record["archive"] != module.SHA256
+            or "package.json" not in record["files"]):
+        raise ValueError("Stale embedded package inventory: " + module.PACKAGE)
+    # Scandir reuses directory metadata on Windows. Skip unowned subtrees entirely.
+    files = record["files"]
+    missing, modified, directories = set(files), [], set()
+    for name in files:
+        if not name or "\\" in name or ":" in name or any(p in ("", ".", "..") for p in name.split("/")):
+            raise ValueError("Invalid embedded package member: " + name)
+        parent = name.rpartition("/")[0]
+        while parent and parent not in directories:
+            directories.add(parent)
+            parent = parent.rpartition("/")[0]
+    pending = [(folder, "")]
+    while pending:
+        parent, prefix = pending.pop()
+        with os.scandir(parent) as entries:
+            for entry in entries:
+                name = prefix + entry.name
+                if name not in directories and name not in files:
+                    continue
+                info = entry.stat(follow_symlinks=False)
+                expected_type = stat.S_ISDIR if name in directories else stat.S_ISREG
+                if (not expected_type(info.st_mode) or
+                        getattr(info, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT):
+                    raise ValueError("Unexpected or linked package path: " + entry.path)
+                if name in directories:
+                    pending.append((entry.path, name + "/"))
+                    continue
+                with open(entry.path, "rb") as stream:
+                    digest = hashlib.sha256(stream.read()).hexdigest()
+                if digest != files[name]:
+                    modified.append(entry.path)
+                missing.remove(name)
+    # A case-insensitive filesystem can resolve a member even when the directory
+    # listing uses a different spelling. Match the repairer's path semantics.
+    for name in tuple(missing):
+        path = safe_path(project, module.PACKAGE_PATH + "/" + name)
+        if path.is_file():
+            if hashlib.sha256(path.read_bytes()).hexdigest() != files[name]:
+                modified.append(str(path))
+            missing.remove(name)
+    return missing, sorted(modified)
+
+
+def repair_embedded(project, package, data, safe_path, expected_missing):
     missing = []
     for name, content in embedded_files(package, data):
+        if name.as_posix() not in expected_missing:
+            continue
         path = safe_path(project, f"Packages/{package}/{name}")
         if not path.exists():
             missing.append((path, content, None))

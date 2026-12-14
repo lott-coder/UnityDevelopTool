@@ -1,5 +1,7 @@
 # Codex 项目适配
 
+**受管插件自检**　`--doctor` 和 `--dry-run` 离线核对受管 MCP、Pipeline 包的发行文件清单与 SHA-256，缺件标记 MISSING，本地修改标记 MODIFIED。两者都会使自检返回非零。复装仅补缺件，保留本地修改、额外文件以及团队提供的包。升级固定插件版本时，维护者在发行根用 `python -B AI工具链/Codex/generate_package_inventory.py` 刷新清单，加 `--check` 可核对。生成器复用校验过的 Pipeline 随包文件和 MCP 缓存，MCP 缓存缺失或校验失败时才请求固定版本。
+
 发行目录按开发活动组织。安装器根据 [catalog.json](AI工具链/Codex/catalog.json) 把角色和技能部署到 Codex 本机支持的项目发现位置；项目工具仅供当前开发者在本机使用。安装器将受管规则写入 AGENTS.override.md，并要求先读取同目录的团队 AGENTS.md。已有 override 中的个人约定保留。
 
 | 发行来源 | 安装到 Unity 工程 | 生效方式 |

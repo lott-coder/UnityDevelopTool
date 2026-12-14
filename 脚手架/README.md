@@ -31,6 +31,8 @@ $editor = 'D:\Unity\Unity 2021.3.53f1\Editor\Unity.exe'
 
 已知目标测试程序集时，用 `--assembly` 指定 asmdef 的 name。多个目标可以重复传参，在同一次 Unity 运行中执行。每个目标的 XML 节点至少要有一个通过的用例；目标缺失或全部跳过时，运行器报告程序集名。全量回归可省略程序集和用例筛选。
 
+每轮结束后，运行器单独扫描 `Editor.log`，汇总行首的托管异常类型、次数和首个行号。字符串转换异常只有在同一调用栈包含 `Unity.Pipeline.RuntimePipelineDriver.ShouldScanForCodeReload` 时才单列为已知 Pipeline 问题。其余异常、缺失或空日志也会提示。默认保留 NUnit 和进程的判定，自动化环境可追加 `--strict-log`，在用例通过且进程正常时，发现任何上述异常或日志不可用均返回 2。用例失败仍返回 1。预期异常也可能出现在日志中，请结合原文判断。日志摘要仅覆盖识别到的异常头。
+
 领取副本时，运行器核对原工程与副本的 `Packages/manifest.json` 和 `Packages/packages-lock.json`，忽略 JSON 排版差异，并核对本工具 MCP 启动包的文件内容（跳过 Unity `.meta` 文件）。自动分配优先选择校验一致的空闲副本。空闲候选都需要同步时，错误中会列出副本、文件和差异包名；在 Clones Manager 同步后重试。Editor 是否占用以系统锁为准，异常退出留下的锁文件可保留。
 
 指定某个副本时传 `--project <副本路径>`，运行器核对共享目录后只使用该副本。指定副本忙时默认立即报告，传 `--clone-wait <秒>` 可限时等待。已有命令中的 `--parrelsync` 仍可用于原工程。旧 CI 命令请移除 `--direct`，以便从检出目录创建或复用 ParrelSync 副本。

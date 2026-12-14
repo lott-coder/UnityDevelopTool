@@ -17,6 +17,8 @@ import xml.etree.ElementTree as ET
 
 
 BOOTSTRAP_PACKAGE = "Packages/com.unitydeveloptool.mcp-startup"
+EXCEPTION_HEADER = re.compile(r"^(?:Unhandled Exception:\s*)?([\w.+]*Exception):(?:\s|$)")
+PIPELINE_SCAN = "at Unity.Pipeline.RuntimePipelineDriver.ShouldScanForCodeReload"
 
 
 def check_editor(project, editor):
@@ -74,6 +76,65 @@ def inspect_xml(path, expected_assemblies=()):
     if unexpected or not counts["Passed"] or root.get("result") != "Passed":
         raise ValueError("No conclusive passing run. Inspect results.xml for discovery, filters and skipped cases.")
     return 0
+
+
+def inspect_editor_log(path):
+    """Report exception headers separately from NUnit. Keep only counts and first locations."""
+    known = other = 0
+    first_known = first_other = pending = None
+    has_content = False
+    try:
+        with path.open(encoding="utf-8-sig", errors="replace") as stream:
+            # Keep a single physical line from growing memory without bound (e.g. a payload dump).
+            for number, line in enumerate(iter(lambda: stream.readline(65536), ""), 1):
+                if not line.endswith("\n"):
+                    while True:
+                        tail = stream.readline(65536)
+                        if not tail or tail.endswith("\n"):
+                            break
+                has_content = has_content or bool(line.strip())
+                if pending:
+                    frame = line.lstrip()
+                    if frame.startswith("at "):
+                        if frame.startswith((PIPELINE_SCAN + " ", PIPELINE_SCAN + "(")):
+                            first_known = first_known or pending[0]
+                            known += 1
+                            pending = None
+                        continue
+                    first_other = first_other or pending
+                    other += 1
+                    pending = None
+                if "Exception:" not in line:
+                    continue
+                match = EXCEPTION_HEADER.match(line)
+                if not match:
+                    continue
+                kind = match.group(1)
+                # Only the known message AND its own stack identify this Pipeline issue.
+                if kind in ("ExecutionEngineException", "System.ExecutionEngineException") and \
+                        line[match.end():].lstrip().startswith("String conversion error"):
+                    pending = (number, kind)
+                else:
+                    first_other = first_other or (number, kind)
+                    other += 1
+    except OSError as exc:
+        print("WARNING: Editor.log unavailable: " + str(exc), file=sys.stderr)
+        return False
+    if not has_content:
+        print("WARNING: Editor.log is empty.", file=sys.stderr)
+        return False
+    if pending:
+        first_other = first_other or pending
+        other += 1
+    if known:
+        print(f"WARNING: Editor.log known Pipeline string conversion exception x{known} "
+              f"(first line {first_known}, ShouldScanForCodeReload).", file=sys.stderr)
+    if other:
+        print(f"WARNING: Editor.log other exceptions x{other} "
+              f"(first line {first_other[0]}, {first_other[1]}).", file=sys.stderr)
+    if not (known or other):
+        print("Editor.log: no exception headers found.")
+    return not (known or other)
 
 
 def clone_directories(source):
@@ -342,12 +403,15 @@ def run_tests(args, project, version):
     print("Unity {} | {} | {}".format(version, args.platform, project), flush=True)
     print("Evidence: " + str(evidence), flush=True)
     process = subprocess.run(cmd, timeout=args.timeout)
+    log_ok = inspect_editor_log(log)
     if not result.is_file():
         raise ValueError("Unity exited {} with no result XML. Check the editor log, test package, "
                          "license, compilation and whether this project is already open.".format(process.returncode))
     verdict = inspect_xml(result, args.assembly)
     if verdict == 0 and process.returncode:
         raise ValueError("Unity exited {} despite a passing XML. Check Editor.log.".format(process.returncode))
+    if verdict == 0 and args.strict_log and not log_ok:
+        raise ValueError("--strict-log requires a readable, nonempty Editor.log without exception headers.")
     return verdict
 
 
@@ -381,6 +445,8 @@ def main():
     parser.add_argument("--output", type=Path, help="Parent for a new log/XML folder per run (default: project Logs/)")
     parser.add_argument("--timeout", type=int, default=900, help="Time limit in seconds")
     parser.add_argument("--nographics", action="store_true", help="Use for tests which do not require a graphics device")
+    parser.add_argument("--strict-log", action="store_true",
+                        help="Exit 2 on exception headers or unavailable Editor.log even when NUnit passes.")
     try:
         return run(parser.parse_args())
     except (OSError, ValueError, ET.ParseError, subprocess.TimeoutExpired) as exc:

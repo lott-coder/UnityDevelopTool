@@ -11,3 +11,7 @@ Unity 2021.3.53f1、Test Framework 1.1.33 的实际 PlayMode XML 使用 type="As
 ## 确认旧副本是否能复用
 
 在原工程同步依赖后，用 Clones Manager 同步副本 Packages。运行器依据系统是否真正占用 UnityLockfile 判断 Editor 状态，再在副本测试租约内比较 manifest.json 和 packages-lock.json。诊断提供文件与包名或配置项；这两份清单的核验范围不包括包内逐文件源码。
+
+## 业务通过与工具异常分别定位
+
+Editor.log 中 ExecutionEngineException 的 String conversion error 只有在同一异常栈出现 Unity.Pipeline.RuntimePipelineDriver.ShouldScanForCodeReload 时才归为已知类别。先按行号确认异常所在阶段，再结合实际调用判断影响。只凭非英文目录或一条错误消息无法确定根因。严格模式适用于要求日志未发现托管异常的场合。

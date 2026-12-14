@@ -87,6 +87,12 @@
           "status": "archived",
           "path": "change/tooling/ui-design",
           "description": "发行通用 UGUI 界面制作技能和 PSD 辅助脚本"
+        },
+        "quality-checks": {
+          "currentVersion": "v0.0.2",
+          "status": "archived",
+          "path": "change/tooling/quality-checks",
+          "description": "独立体验评审转入策划工作区"
         }
       }
     }
@@ -271,6 +277,18 @@
       "input": "7e0fda9c19f20c89bcaeb302f566f383199161fb0b24305379e20b85e16cabb2",
       "report": "7b806a144ce1527c9fe7bd827b5afbcde344439a85d3ee565153641db4dd5ec7",
       "path": "change/tooling/ui-design/tasks/unity-ui-design-20261211.md"
+    },
+    "unity-tooling-quality-20261214": {
+      "id": "unity-tooling-quality-20261214",
+      "input": "ce0afea32ad11f244a4b4282a3e9388fad4daff52138bd9b80498ff5ad815845",
+      "report": "8f7a3ece20d0772a39c375f0f5917b305d92ea53a60f1249593607caabe19eff",
+      "path": "change/tooling/quality-checks/tasks/unity-tooling-quality-20261214.md"
+    },
+    "experience-reviewer-to-planning-20261214": {
+      "id": "experience-reviewer-to-planning-20261214",
+      "input": "b698a823c6b50dd625a1e5c9d5cc7fe91843ca6ce5c070faf34aec34f5360504",
+      "report": "cff8b7041ea30c8e0e4022129d8aa7ef65a2c4dc2f30f5c571c5559294480db1",
+      "path": "change/tooling/quality-checks/tasks/experience-reviewer-to-planning-20261214.md"
     }
   }
 }

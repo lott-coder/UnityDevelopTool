@@ -187,13 +187,18 @@ class ProjectIntegration(unittest.TestCase):
         self.assertEqual(self.install().returncode, 0)
         index = tools/"change/versions.json"
         self.assertFalse((self.project/"change").exists())
+        runtime = self.project / "Packages/com.unity.pipeline/Runtime/PlayerSupport/RuntimePipelineDriver.cs"
         for content in ("{", '{"modules":[],"tasks":{}}', '{"modules":{}}',
-                        '{"modules":{},"tasks":{"x":{}}}'):
+                        '{"modules":{},"tasks":{"x":{}}}', '[]'):
+            if content == '[]':
+                runtime.unlink()  # Missing files must not mask a broken installed archive.
             index.write_text(content, encoding="utf8")
             result = self.install("--doctor")
             self.assertNotEqual(result.returncode, 0)
-            self.assertIn("change/versions.json", result.stderr)
+            self.assertIn("change/versions.json", result.stderr, result.stdout + result.stderr)
             self.assertEqual(index.read_text(encoding="utf8"), content)
+        self.assertIn("RuntimePipelineDriver.cs", result.stdout)
+        self.assertFalse(runtime.exists())
 
     def test_doctor_reconciles_module_indices_without_requiring_primary_history(self):
         self.assertEqual(self.install().returncode, 0)
@@ -386,7 +391,67 @@ class ProjectIntegration(unittest.TestCase):
         self.assertEqual(repaired.returncode, 0, repaired.stderr)
         self.assertEqual([path.read_bytes() for path in targets], original)
         self.assertEqual(custom.read_text(), "workstation note")
+        after = self.install("--doctor")
+        self.assertEqual(after.returncode, 0, after.stdout + after.stderr)
+
+    def test_workstation_line_endings_are_retained_on_reinstall(self):
+        self.assertEqual(self.install().returncode, 0)
+        role = self.project / ".codex/agents/unity-plan-reviewer.toml"
+        data = role.read_bytes()
+        alternate = (data.replace(b"\r\n", b"\n") if b"\r\n" in data
+                     else data.replace(b"\n", b"\r\n"))
+        self.assertNotEqual(alternate, data)
+        role.write_bytes(alternate)
         self.assertEqual(self.install("--doctor").returncode, 0)
+        self.assertEqual(self.install().returncode, 0)
+        self.assertEqual(role.read_bytes(), alternate)
+        role.write_bytes(alternate + b"# project customization")
+        self.assertNotEqual(self.install().returncode, 0)
+        self.assertEqual(role.read_bytes(), alternate + b"# project customization")
+
+    def test_offline_inventory_finds_missing_runtime_and_local_changes(self):
+        self.assertEqual(self.install().returncode, 0)
+        packages = self.project / "Packages"
+        runtime = packages / "com.unity.pipeline/Runtime/PlayerSupport/RuntimePipelineDriver.cs"
+        client = packages / "com.coplaydev.unity-mcp/Editor/AssemblyInfo.cs"
+        original = [path.read_bytes() for path in (runtime, client)]
+        runtime.unlink()
+        client.write_bytes(b"// edited locally")
+        local = self.project / "UnityDevelopTool~/Install-Codex.py"
+        # The self-check must work without either a download or a cached MCP tarball.
+        env = dict(os.environ, LOCALAPPDATA=str(self.temp / "empty-cache"))
+        for flag, expected in (("--dry-run", 0), ("--doctor", 1)):
+            result = execute(local, "--project", self.project, flag, env=env)
+            self.assertEqual(result.returncode, expected, result.stderr)
+            self.assertIn("RuntimePipelineDriver.cs", result.stdout)
+            self.assertIn("MODIFIED (preserved)", result.stdout)
+            self.assertIn("AssemblyInfo.cs", result.stdout)
+            self.assertFalse(runtime.exists())
+            self.assertEqual(client.read_bytes(), b"// edited locally")
+        repaired = self.install()
+        self.assertEqual(repaired.returncode, 0, repaired.stderr)
+        self.assertEqual(runtime.read_bytes(), original[0])
+        self.assertEqual(client.read_bytes(), b"// edited locally")
+        self.assertEqual(self.install("--doctor").returncode, 1)
+        client.unlink()
+        self.assertEqual(self.install().returncode, 0)
+        self.assertEqual(client.read_bytes(), original[1])
+        self.assertEqual(self.install("--doctor").returncode, 0)
+
+    @unittest.skipUnless(os.name == "nt", "Windows package path comparison")
+    def test_offline_inventory_keeps_case_only_renames_on_windows(self):
+        self.assertEqual(self.install().returncode, 0)
+        path = self.project / "Packages/com.coplaydev.unity-mcp/Editor/AssemblyInfo.cs"
+        alt = path.with_name("assemblyinfo.cs")
+        if not alt.exists():
+            self.skipTest("Case-sensitive directory")
+        path.rename(alt)
+        result = self.install("--doctor")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        alt.write_bytes(b"// edited locally")
+        result = self.install("--doctor")
+        self.assertEqual(result.returncode, 1, result.stderr)
+        self.assertIn("MODIFIED (preserved)", result.stdout)
 
     def test_parrelsync_offline_install_repair_and_preserve_edits(self):
         package = self.project / "Packages/com.veriorpies.parrelsync"
@@ -401,7 +466,8 @@ class ProjectIntegration(unittest.TestCase):
         manager.unlink()
         self.assertEqual(self.install("--doctor").returncode, 1)
         self.assertFalse(manager.exists())
-        self.assertEqual(execute(local, "--project", self.project).returncode, 0)
+        repair = execute(local, "--project", self.project)
+        self.assertEqual(repair.returncode, 0, repair.stdout + repair.stderr)
         self.assertEqual(manager.read_bytes(), expected)
         manager.write_bytes(b"// local edit")
         self.assertNotEqual(self.install().returncode, 0)

@@ -37,11 +37,15 @@ def safe_path(root, relative):
     for part in [target, *target.parents]:
         if part == root:
             break
-        if part.is_symlink() or (part.exists() and
-                getattr(part.lstat(), "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT):
+        try:
+            info = part.lstat()
+        except FileNotFoundError:
+            continue
+        if (stat.S_ISLNK(info.st_mode) or
+                getattr(info, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT):
             raise ValueError("Linked installation path: " + str(part))
-    if target.exists() and not target.is_file():
-        raise ValueError("Expected a file: " + str(target))
+        if part == target and not stat.S_ISREG(info.st_mode):
+            raise ValueError("Expected a file: " + str(target))
     return target
 
 
@@ -105,7 +109,7 @@ def standalone_keys(sources):
     for name in ("Install-Codex.py", "Install-Codex.cmd", HISTORY_FILE, "AI工具链/Codex/catalog.json",
                  "AI工具链/Codex/project-guidance.md", "AI工具链/Codex/local_install.py",
                  "AI工具链/Codex/mcp_install.py", "AI工具链/Codex/parrelsync_install.py", "AI工具链/Codex/install_compile.py",
-                 "AI工具链/Codex/" + parrelsync_install.BUNDLE):
+                 "AI工具链/Codex/" + parrelsync_install.BUNDLE, "AI工具链/Codex/" + mcp_install.INVENTORY):
         keys[ROOT/name] = name
     return keys
 
@@ -121,6 +125,10 @@ def plan_files(project, sources, history):
         if target.exists():
             previous = target.read_bytes()
             if previous != data:
+                if (src.suffix.lower() in {".py", ".md", ".ps1", ".cmd", ".cs", ".in", ".toml",
+                                           ".json", ".yaml", ".meta", ".asmdef", ".unity"}
+                        and previous.replace(b"\r\n", b"\n") == data.replace(b"\r\n", b"\n")):
+                    continue
                 previous_hash = hashlib.sha256(previous.replace(b"\r\n", b"\n")).hexdigest()
                 key = keys[src]
                 if key == "AI工具链/Codex/project-guidance.md":
@@ -172,9 +180,19 @@ def install(project, dry_run, doctor, editor=None, compile_timeout=600):
     existing_parrelsync, new_parrelsync, repairs = parrelsync_install.plan(project, safe_path)
     unity_version = install_compile.project_version(project)
     managed_pipeline, need_pipeline = pipeline_install.package_state(project, safe_path, unity_version)
-    embedded = [(name, module, (project / module.PACKAGE_PATH / mcp_install.STAMP).is_file())
-                for name, module, needed in (("MCP", mcp_install, need_package),
-                                             ("Pipeline", pipeline_install, need_pipeline)) if needed]
+    embedded = []
+    modified_files = []
+    for name, module, managed, needed in (("MCP", mcp_install, managed_mcp, need_package),
+                                          ("Pipeline", pipeline_install, managed_pipeline, need_pipeline)):
+        if not managed:
+            continue
+        if (project / module.PACKAGE_PATH / mcp_install.STAMP).is_file():
+            missing, modified = mcp_install.inspect_managed(project, module, safe_path)
+            modified_files.extend(modified)
+            if missing:
+                embedded.append((name, module, missing))
+        elif needed:
+            embedded.append((name, module, set()))
     client = pipeline_install.windows_client()
     need_client = client is not None and not client.is_file()
     if client and not need_client:
@@ -209,6 +227,10 @@ def install(project, dry_run, doctor, editor=None, compile_timeout=600):
     for name, module, repair in embedded:
         action = "repair required" if repair else "required"
         print(f"{name} package {action}: {module.PACKAGE_PATH}@{module.VERSION}")
+        for rel in sorted(repair):
+            print(f"MISSING {module.PACKAGE_PATH}/{rel}")
+    for path in modified_files:
+        print("MODIFIED (preserved) " + str(path))
     if new_parrelsync:
         print("ParrelSync package required: " + parrelsync_install.PACKAGE_PATH + " (upstream tag " + parrelsync_install.VERSION + ")")
     if need_client:
@@ -219,13 +241,11 @@ def install(project, dry_run, doctor, editor=None, compile_timeout=600):
         print(("MISSING/INCOMPLETE " if doctor else "INSTALL ") + str(path))
     protected = list(sources) + [p + "/package.json" for p in package_paths] + [MARKER, target.name, ".unity-tools/change/versions.json",
                                  ".unity-tools/spec/README.md", ".unity-tools/knowledge/README.md"]
-    if doctor:
-        if changes or exclusions or need_package or new_parrelsync or need_pipeline or need_client or not uv_dir:
-            return 1
-    if not dry_run:
+    if not dry_run and not doctor:
         for _, module, repair in embedded:
             if repair:
-                changes.extend(mcp_install.repair_embedded(project, module.PACKAGE, module.package_bytes(), safe_path))
+                changes.extend(mcp_install.repair_embedded(project, module.PACKAGE, module.package_bytes(),
+                                                            safe_path, repair))
         for path, data, old in exclusions:
             publish_file(path, data, old)
         verify_git_exclusions(project, protected)
@@ -246,6 +266,12 @@ def install(project, dry_run, doctor, editor=None, compile_timeout=600):
         for path, data, old in changes:
             publish_file(path, data, old)
     if doctor:
+        incomplete = bool(changes or exclusions or embedded or modified_files or new_parrelsync
+                          or need_client or not uv_dir)
+        if incomplete and not (project / MARKER).is_file():
+            return 1
+        if not exclusions:
+            verify_git_exclusions(project, protected)
         archive_root = project_archive_root(project)
         with exclusive(archive_root):
             recover(archive_root, readonly=True)
@@ -254,6 +280,8 @@ def install(project, dry_run, doctor, editor=None, compile_timeout=600):
                     print("Missing archive index: " + index)
                     return 1
             check_module_indices(Transaction(archive_root))
+        if incomplete:
+            return 1
     elif dry_run:
         print("PLAN initialize the workstation archive in .unity-tools and retain original records")
     else:

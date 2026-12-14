@@ -45,6 +45,9 @@ class Capabilities(unittest.TestCase):
         report = cli(ROOT/"Install-Codex.py", "--project", self.project)
         self.assertEqual(report.returncode, 0, report.stderr)
         catalog = json.loads((AI/"Codex/catalog.json").read_text(encoding="utf-8"))
+        self.assertNotIn("experience-reviewer", catalog["agents"])
+        self.assertEqual({p.stem for p in (self.project/".codex/agents").glob("*.toml")},
+                         set(catalog["agents"].values()))
         for role in catalog["agents"].values():
             self.assertEqual((self.project/".codex/agents"/(role+".toml")).read_bytes(),
                              (AI/"agents"/(role+".toml")).read_bytes())
